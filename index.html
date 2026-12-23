@@ -218,7 +218,7 @@ function panggil(fn) {
   });
 }
 /* Kirim perubahan, lalu seluruh tampilan memakai data terbaru dari server. */
-function kirim(nama, isi) { return panggil('api', token, nama, isi).then(function (r) { terima(r.data); kabar(r.info); return r; }); }
+function kirim(nama, isi) { ubahN++; return panggil('api', token, nama, isi).then(function (r) { terima(r.data); kabar(r.info); return r; }); }
 
 /* ===== PERHITUNGAN ===== */
 var SINGKAT = { kb: 'kebon', tj: 'tanjung', sel: 'selatan', utr: 'utara', tim: 'timur', bar: 'barat', kby: 'kebayoran', jemb: 'jembatan', ps: 'pasar', kp: 'kampung', pd: 'pondok', kec: 'kecamatan', lkr: 'lingkar', gn: 'gunung' };
@@ -244,7 +244,9 @@ function tebakLokasi(alamat) {
 function acak(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return ((h >>> 0) % 1000) / 1000; }
 function jarak(a, b) { var x = (b[1] - a[1]) * 111.3 * Math.cos(a[0] * Math.PI / 180), y = (b[0] - a[0]) * 110.6; return Math.sqrt(x * x + y * y); }
 
+var diam = false, ubahN = 0;
 function terima(d) {
+  if (!d.siap) { simpanData(d); d.siap = 1; }
   D = d; PK = {}; P = d.perusahaan;
   P.forEach(function (p) { PK[p.k] = p; p.kj = []; p.jl = []; p.jd = []; });
   var urut = function (a, b) { return a.tgl < b.tgl ? 1 : -1; };
@@ -253,7 +255,7 @@ function terima(d) {
   D.penjualan.forEach(function (x) { if (PK[x.k]) PK[x.k].jl.push(x); });
   D.jadwal.forEach(function (x) { if (PK[x.k]) PK[x.k].jd.push(x); });
   P.forEach(hitung);
-  if (!$('#app').hidden) tampil();
+  if (!diam && !$('#app').hidden) tampil();
 }
 function hitung(p) {
   var a = D.atur, w, u;
@@ -536,10 +538,15 @@ aksi.detail = function (e) {
 function tombolHapus(x, a) { return !x.lama && (admin() || x.oleh === D.saya.u) ? '<button class="btn mini merah" data-a="' + a + '" data-id="' + esc(x.id) + '">Hapus</button>' : ''; }
 function namaCatatan(x) { return PK[x.k] ? namaPT(PK[x.k]) : '<b>' + esc(x.nama || 'Tanpa nama perusahaan') + '</b>'; }
 function daftarK(a, polos) {
-  return a.length ? '<ul class="daftar">' + a.map(function (x) { return '<li><div>' + (polos ? '' : namaCatatan(x)) + '<div class="kecil"><b>' + tgl(x.tgl) + '</b> oleh ' + esc(x.pic.join(', ')) + '. ' + esc(x.hasil) + '</div>' + (x.kontak || x.hp ? '<div class="kecil">Kontak: ' + esc([x.kontak, x.hp].filter(Boolean).join(', ')) + '</div>' : '') + (x.butuh ? '<div class="kecil redup">' + esc(x.butuh) + '</div>' : '') + '</div><div class="baris" style="flex-wrap:nowrap">' + (x.foto ? '<button class="btn mini" data-a="foto" data-id="' + esc(x.foto) + '">Foto</button>' : '') + tombolHapus(x, 'hapusK') + '</div></li>'; }).join('') + '</ul>' : '<p class="kosong">Belum ada kunjungan tercatat.</p>';
+  return a.length ? '<ul class="daftar">' + a.map(function (x) { return '<li><div>' + (polos ? '' : namaCatatan(x)) + '<div class="kecil"><b>' + tgl(x.tgl) + '</b> oleh ' + esc(x.pic.join(', ')) + '. ' + esc(x.hasil) + '</div>' + (x.kontak || x.hp ? '<div class="kecil">Kontak: ' + esc([x.kontak, x.hp].filter(Boolean).join(', ')) + '</div>' : '') + (x.butuh ? '<div class="kecil redup">' + esc(x.butuh) + '</div>' : '') + (x.alasan ? '<div class="kecil"><b>Tanpa foto:</b> ' + esc(x.alasan) + '</div>' : '') + '</div><div class="baris" style="flex-wrap:nowrap">' + (x.foto ? '<button class="btn mini" data-a="foto" data-id="' + esc(x.foto) + '">Foto</button>' : '') + (x.lat ? '<a class="btn mini" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' + x.lat + ',' + x.lng + '">Lokasi</a>' : '') + tombolHapus(x, 'hapusK') + '</div></li>'; }).join('') + '</ul>' : '<p class="kosong">Belum ada kunjungan tercatat.</p>';
+}
+function labelKasir(x) {
+  if (x.lama) return '';
+  var s = { COCOK: ['var(--rutin)', 'Cocok dengan kasir'], BEDA: ['var(--jarang)', 'Nilai beda, di kasir ' + rp(x.nilaiKasir)], 'TIDAK ADA': ['var(--berhenti)', 'Tidak ada di data kasir'] }[x.kasir] || ['var(--baru)', 'Belum dicocokkan'];
+  return '<div class="label" style="font-size:13px;white-space:normal"><i class="titik" style="background:' + s[0] + '"></i>' + s[1] + '</div>';
 }
 function daftarJ(a, polos) {
-  return a.length ? '<ul class="daftar">' + a.map(function (x) { return '<li><div>' + (polos ? '' : namaCatatan(x)) + '<div class="kecil redup">' + [tgl(x.tgl), x.struk, x.pic.join(', '), x.catatan].filter(Boolean).map(esc).join(', ') + '</div></div><div class="baris" style="flex-wrap:nowrap"><b class="angka">' + rp(x.nilai) + '</b>' + tombolHapus(x, 'hapusJ') + '</div></li>'; }).join('') + '</ul>' : '<p class="kosong">Belum ada penjualan tercatat.</p>';
+  return a.length ? '<ul class="daftar">' + a.map(function (x) { return '<li><div>' + (polos ? '' : namaCatatan(x)) + '<div class="kecil redup">' + [tgl(x.tgl), x.struk, x.pic.join(', '), x.catatan].filter(Boolean).map(esc).join(', ') + '</div>' + labelKasir(x) + '</div><div class="baris" style="flex-wrap:nowrap"><b class="angka">' + rp(x.nilai) + '</b>' + tombolHapus(x, 'hapusJ') + '</div></li>'; }).join('') + '</ul>' : '<p class="kosong">Belum ada penjualan tercatat.</p>';
 }
 function yakin(teks, tombol, f) { dialog('Konfirmasi', '<div class="tumpuk"><p>' + teks + '</p><div class="baris"><button class="btn utama" id="ya">' + tombol + '</button><button class="btn" data-a="tutup">Batal</button></div></div>'); $('#ya').onclick = function () { var b = this; b.disabled = true; f().then(tutup).catch(function (x) { b.disabled = false; kabar(x.message, 1); }); }; }
 aksi.hapusK = function (e) { var id = e.dataset.id; yakin('Hapus catatan kunjungan ini? Status SUDAH di tab kategori dan jadwal tidak ikut berubah.', 'Hapus kunjungan', function () { return kirim('kunjunganHapus', { id: id }); }); };
@@ -553,21 +560,50 @@ function peringkat(a, kunci) { var o = {}; a.forEach(function (x) { kunci(x).for
 function batang(r) { return r.length ? '<table><tbody>' + r.map(function (x) { return '<tr><td>' + esc(x[0]) + '<div class="jalur" style="margin-top:5px"><i style="width:' + x[1] / r[0][1] * 100 + '%"></i></div></td><td class="kanan angka">' + rpS(x[1]) + '</td></tr>'; }).join('') + '</tbody></table>' : '<p class="kosong">Belum ada data di periode ini.</p>'; }
 HAL.penjualan = function () {
   var a = D.penjualan.filter(dalam), t = jumlah(a, function (x) { return x.nilai; });
-  return judul('Penjualan outsale', rp(t) + ' dari ' + a.length + ' transaksi', '<div class="baris">' + pilihPeriode() + '<button class="btn utama" data-a="jual">Catat penjualan</button></div>') +
+  return judul('Penjualan outsale', rp(t) + ' dari ' + a.length + ' transaksi', '<div class="baris">' + pilihPeriode() + (admin() ? '<button class="btn" data-a="kasir">Cocokkan dengan kasir</button>' : '') + '<button class="btn utama" data-a="jual">Catat penjualan</button></div>') +
     '<div class="kolom2"><section class="kartu"><h2>Per perusahaan</h2>' + batang(peringkat(a, function (x) { return [[PK[x.k] ? PK[x.k].nama : x.nama || 'Tanpa nama perusahaan', x.nilai]]; })) + '</section><section class="kartu"><h2>Per kategori</h2>' + batang(peringkat(a, function (x) { return [[PK[x.k] ? PK[x.k].kat : 'Belum tertaut', x.nilai]]; })) + '</section></div>' +
     '<section class="kartu"><h2>Transaksi</h2>' + daftarJ(a.slice(0, 200)) + '</section>';
 };
+/* --- Cocokkan dengan kasir: tempel baris dari Excel/laporan kasir --- */
+function angkaKasir(s) {
+  s = String(s).replace(/rp/i, '').replace(/\s/g, ''); if (!/^\d[\d.,]*$/.test(s)) return null;
+  return Number(s.replace(/[.,]\d{1,2}$/, '').replace(/[.,]/g, ''));
+}
+/* Satu struk bisa punya beberapa baris barang, jadi nilainya dijumlahkan. Nilai = angka terakhir di baris. */
+function bacaKasir(teks) {
+  var o = {};
+  teks.split(/\r?\n/).forEach(function (b) {
+    var s = b.split(/\t|;/).map(function (x) { return x.trim(); }).filter(String), n = null, i;
+    for (i = s.length - 1; i > 0 && n === null; i--) n = angkaKasir(s[i]);
+    if (n !== null) s.slice(0, i + 1).forEach(function (x) { if (x.length >= 5 && /\d/.test(x)) o[rapi(x)] = (o[rapi(x)] || 0) + n; });
+  });
+  return o;
+}
+aksi.kasir = function () {
+  var bln = D.penjualan.filter(function (x) { return !x.lama; }).map(function (x) { return x.tgl.slice(0, 7); }).filter(function (x, i, a) { return a.indexOf(x) === i; }).sort().reverse(), hasil = [];
+  if (!bln.length) return dialog('Cocokkan dengan kasir', '<p>Belum ada penjualan yang dicatat di MACO.</p>');
+  dialog('Cocokkan dengan kasir', '<form class="tumpuk"><label class="isian">Bulan<select id="blnKasir">' + opsi(bln.map(function (b) { return [b, BLN[+b.slice(5) - 1] + ' ' + b.slice(0, 4)]; }), bln[0]) + '</select></label><label class="isian">Data kasir bulan itu<textarea id="teksKasir" style="min-height:130px" placeholder="Salin dari Excel: kolom nomor struk, lalu kolom nilai"></textarea></label><p class="kecil redup">Salin kolom nomor struk dan nilai dari laporan kasir, lalu tempel di sini. Nilai harus berada di kolom paling kanan.</p><div id="hasilKasir"></div><button class="btn utama" disabled>Simpan hasil</button></form>');
+  var f = $('#dlg form');
+  function hitungKasir() {
+    var o = bacaKasir($('#teksKasir').value), n = Object.keys(o).length, h = { COCOK: 0, BEDA: 0, 'TIDAK ADA': 0 }, b = $('#blnKasir').value;
+    var a = D.penjualan.filter(function (x) { return !x.lama && x.tgl.slice(0, 7) === b; }).map(function (x) { var v = o[rapi(x.struk)], y = Object.assign({}, x); y.kasir = v === undefined ? 'TIDAK ADA' : v === x.nilai ? 'COCOK' : 'BEDA'; y.nilaiKasir = v || 0; y.lama = 0; h[y.kasir]++; hasil.push({ id: x.id, nilai: v === undefined ? null : v }); return y; });
+    hasil = hasil.slice(-a.length); f.querySelector('.utama').disabled = !n;
+    $('#hasilKasir').innerHTML = !$('#teksKasir').value.trim() ? '' : !n ? '<p class="info">Belum terbaca. Pastikan ada kolom nomor struk dan kolom nilai.</p>' : '<p class="info">' + h.COCOK + ' cocok, ' + h.BEDA + ' nilainya beda, ' + h['TIDAK ADA'] + ' tidak ada di data kasir.</p><ul class="daftar">' + a.filter(function (x) { return x.kasir !== 'COCOK'; }).map(function (x) { return '<li><div><b>' + esc(x.nama) + '</b><div class="kecil redup">' + esc(x.struk || 'Tanpa nomor struk') + ', ' + esc(x.pic.join(', ')) + '</div>' + labelKasir(x) + '</div><b class="angka">' + rp(x.nilai) + '</b></li>'; }).join('') + '</ul>';
+  }
+  $('#teksKasir').oninput = $('#blnKasir').onchange = hitungKasir;
+  f.onsubmit = function (e) { e.preventDefault(); proses(f, function () { return kirim('kasirSimpan', { hasil: hasil }).then(tutup); }); };
+};
 HAL.performa = function () {
   var o = {}, K = D.kunjungan.filter(dalam), J = D.penjualan.filter(dalam);
-  function q(n) { return o[n] = o[n] || { n: n, k: 0, hari: {}, pt: {}, rp: 0, tr: 0 }; }
+  function q(n) { return o[n] = o[n] || { n: n, k: 0, hari: {}, pt: {}, rp: 0, tr: 0, ck: 0 }; }
   D.atur.pic.forEach(q);
   K.forEach(function (x) { x.pic.forEach(function (n) { var r = q(n); r.k++; r.hari[x.tgl] = 1; r.pt[x.k || x.nama] = x.tgl; }); });
-  J.forEach(function (x) { x.pic.forEach(function (n) { var r = q(n); r.tr++; r.rp += x.nilai / x.pic.length; }); });
+  J.forEach(function (x) { x.pic.forEach(function (n) { var r = q(n); r.tr++; r.rp += x.nilai / x.pic.length; if (x.kasir === 'COCOK') r.ck += x.nilai / x.pic.length; }); });
   var a = Object.keys(o).map(function (n) { var r = o[n], pt = Object.keys(r.pt); r.uh = Object.keys(r.hari).length; r.up = pt.length; r.jadi = pt.filter(function (k) { return PK[k] && PK[k].jl.some(function (j) { return j.tgl >= r.pt[k]; }); }).length; return r; }).sort(function (x, y) { return y.rp - x.rp || y.k - x.k; });
   var tanpa = jumlah(J.filter(function (x) { return !x.pic.length; }), function (x) { return x.nilai; });
-  return judul('Performa PIC', K.length + ' kunjungan tercatat', pilihPeriode()) + '<section class="kartu geser"><table><thead><tr><th>PIC</th><th class="kanan">Hari berangkat</th><th class="kanan">Kunjungan</th><th class="kanan">Perusahaan</th><th class="kanan">Jadi belanja</th><th class="kanan">Penjualan</th><th class="kanan">Rata-rata per kunjungan</th></tr></thead><tbody>' +
-    a.map(function (r) { return '<tr><td><button class="tautan" data-a="riwayatPIC" data-n="' + esc(r.n) + '">' + esc(r.n) + '</button></td><td class="kanan angka">' + r.uh + '</td><td class="kanan angka">' + r.k + '</td><td class="kanan angka">' + r.up + '</td><td class="kanan angka">' + r.jadi + (r.up ? ' (' + Math.round(r.jadi / r.up * 100) + '%)' : '') + '</td><td class="kanan angka"><b>' + rpS(r.rp) + '</b></td><td class="kanan angka">' + (r.k ? rpS(r.rp / r.k) : '–') + '</td></tr>'; }).join('') + '</tbody></table></section>' +
-    '<p class="kecil redup">Kunjungan berdua dihitung untuk kedua PIC, sedangkan nilai penjualannya dibagi rata. "Jadi belanja" adalah perusahaan yang belanja setelah dikunjungi PIC tersebut.' + (tanpa ? ' Penjualan ' + rp(tanpa) + ' belum punya PIC sehingga tidak masuk tabel.' : '') + '</p>';
+  return judul('Performa PIC', K.length + ' kunjungan tercatat', pilihPeriode()) + '<section class="kartu geser"><table><thead><tr><th>PIC</th><th class="kanan">Hari berangkat</th><th class="kanan">Kunjungan</th><th class="kanan">Perusahaan</th><th class="kanan">Jadi belanja</th><th class="kanan">Penjualan</th><th class="kanan">Cocok kasir</th><th class="kanan">Rata-rata per kunjungan</th></tr></thead><tbody>' +
+    a.map(function (r) { return '<tr><td><button class="tautan" data-a="riwayatPIC" data-n="' + esc(r.n) + '">' + esc(r.n) + '</button></td><td class="kanan angka">' + r.uh + '</td><td class="kanan angka">' + r.k + '</td><td class="kanan angka">' + r.up + '</td><td class="kanan angka">' + r.jadi + (r.up ? ' (' + Math.round(r.jadi / r.up * 100) + '%)' : '') + '</td><td class="kanan angka"><b>' + rpS(r.rp) + '</b></td><td class="kanan angka">' + rpS(r.ck) + '</td><td class="kanan angka">' + (r.k ? rpS(r.rp / r.k) : '–') + '</td></tr>'; }).join('') + '</tbody></table></section>' +
+    '<p class="kecil redup">Kunjungan berdua dihitung untuk kedua PIC, sedangkan nilai penjualannya dibagi rata. "Jadi belanja" adalah perusahaan yang belanja setelah dikunjungi PIC tersebut. "Cocok kasir" adalah penjualan yang nilainya sama dengan data kasir.' + (tanpa ? ' Penjualan ' + rp(tanpa) + ' belum punya PIC sehingga tidak masuk tabel.' : '') + '</p>';
 };
 aksi.riwayatPIC = function (e) { var n = e.dataset.n; dialog('Kunjungan ' + esc(n), daftarK(D.kunjungan.filter(function (x) { return dalam(x) && x.pic.indexOf(n) >= 0; }).slice(0, 100))); };
 
@@ -580,9 +616,10 @@ HAL.pengaturan = function () {
   return judul('Pengaturan') +
     '<section class="kartu"><div class="baris antara"><h2>Akun (' + D.akun.length + ' dari 10)</h2><button class="btn mini" data-a="formAkun"' + (D.akun.length >= 10 ? ' disabled' : '') + '>Tambah akun</button></div><ul class="daftar">' + D.akun.map(function (x) { return '<li><div><b>' + esc(x.nama) + '</b><br><span class="kecil redup">' + esc(x.u) + ', ' + (x.peran === 'ADMIN' ? 'Admin' : 'PIC ' + esc(x.pic)) + (x.aktif ? '' : ', nonaktif') + '</span></div><button class="btn mini" data-a="formAkun" data-u="' + esc(x.u) + '">Ubah</button></li>'; }).join('') + '</ul></section>' +
     (L.length ? '<section class="kartu"><h2>Catatan lama yang belum tertaut (' + L.length + ')</h2><p class="redup">Nama di Google Form atau rekap lama ini tidak sama persis dengan daftar perusahaan. Tautkan agar masuk ke riwayat dan warna petanya benar.</p><ul class="daftar">' + L.map(function (n) { return '<li><div>' + esc(n) + '</div><button class="btn mini" data-a="taut" data-n="' + esc(n) + '">Tautkan</button></li>'; }).join('') + '</ul></section>' : '') +
+    '<section class="kartu tumpuk"><div class="baris antara"><h2>Cadangan data</h2><button class="btn mini" data-a="cadangkan">Cadangkan sekarang</button></div><p class="redup">' + (D.cadangan ? 'Terakhir: ' + tgl(D.cadangan.waktu.slice(0, 10)) + ' pukul ' + esc(D.cadangan.waktu.slice(11)) + (D.cadangan.email ? ', dikirim ke ' + esc(D.cadangan.email) : ', hanya di Google Drive') : 'Belum pernah dibuat') + '. Dibuat otomatis setiap Minggu malam.</p>' + (a.email_cadangan ? '' : '<p class="info">Email cadangan belum diisi. Kalau akun Google utama hilang, cadangan di Drive ikut hilang. Isi email lain di bawah.</p>') + '</section>' +
     '<form class="kartu tumpuk" id="fAtur"><h2>Aturan warna dan jadwal</h2><div class="dua"><label class="isian">Rutin: belanja maksimal (hari)<input type="number" name="batas_rutin" min="1" value="' + a.batas_rutin + '"></label><label class="isian">Berhenti: tidak belanja lebih dari (hari)<input type="number" name="batas_berhenti" min="2" value="' + a.batas_berhenti + '"></label><label class="isian">Lama tidak dikunjungi (hari)<input type="number" name="batas_kunjungan" min="1" value="' + a.batas_kunjungan + '"></label><label class="isian">Perusahaan per hari outsale<input type="number" name="kuota" min="1" max="30" value="' + a.kuota + '"></label></div>' +
     '<div><b>Hari outsale dan kategorinya</b>' + [1, 2, 3, 4, 5, 6, 7].map(function (h) { var on = !!hr[h]; return '<div class="hari" data-h="' + h + '" style="border-top:1px solid var(--garis);padding:9px 0"><label class="baris"><input type="checkbox" class="aktifHari"' + (on ? ' checked' : '') + '><b>' + HARI[h] + '</b></label><div class="baris kat" style="padding:8px 0 0 28px;gap:7px 16px"' + (on ? '' : ' hidden') + '>' + D.kategori.map(function (k) { return '<label class="baris kecil" style="gap:6px"><input type="checkbox" value="' + esc(k) + '"' + (!on || !hr[h].length || hr[h].indexOf(k) >= 0 ? ' checked' : '') + '>' + esc(k) + '</label>'; }).join('') + '</div></div>'; }).join('') + '</div>' +
-    '<label class="isian">Daftar PIC, pisahkan dengan koma<input name="pic" value="' + esc(a.pic.join(', ')) + '"></label><label class="isian">Pilihan hasil kunjungan, pisahkan dengan koma<textarea name="hasil">' + esc(a.hasil.join(', ')) + '</textarea></label><div><button class="btn utama">Simpan pengaturan</button></div></form>';
+    '<label class="isian">Email cadangan, pakai akun selain akun utama<input type="email" name="email_cadangan" value="' + esc(a.email_cadangan || '') + '"></label><label class="isian">Daftar PIC, pisahkan dengan koma<input name="pic" value="' + esc(a.pic.join(', ')) + '"></label><label class="isian">Pilihan hasil kunjungan, pisahkan dengan koma<textarea name="hasil">' + esc(a.hasil.join(', ')) + '</textarea></label><div><button class="btn utama">Simpan pengaturan</button></div></form>';
 };
 HAL.pengaturan.siap = function () {
   var f = $('#fAtur'); if (!f) return;
@@ -598,6 +635,7 @@ aksi.taut = function (e) {
   pemilih($('#pt'), '', function (x) { k = x; }, n);
   $('#dlg form').onsubmit = function (ev) { ev.preventDefault(); if (!k) return kabar('Pilih perusahaan dari daftar.', 1); proses(this, function () { return kirim('tautanSimpan', { nama: n, k: k }).then(tutup); }); };
 };
+aksi.cadangkan = function (e) { e.disabled = true; e.textContent = 'Membuat cadangan…'; kirim('cadangkan', {}).catch(function (x) { e.disabled = false; e.textContent = 'Cadangkan sekarang'; kabar(x.message, 1); }); };
 aksi.formAkun = function (e) {
   var a = D.akun.filter(function (x) { return x.u === e.dataset.u; })[0], b = !a; a = a || { u: '', nama: '', peran: 'PIC', pic: '', aktif: true };
   dialog(b ? 'Tambah akun' : 'Ubah akun', '<form class="tumpuk" autocomplete="off"><label class="isian">Nama<input name="nama" required value="' + esc(a.nama) + '"></label><label class="isian">Username<input name="username" required autocapitalize="none" pattern="[a-z0-9._]{3,20}" title="3-20 karakter: huruf kecil, angka, titik, garis bawah" value="' + esc(a.u) + '"' + (b ? '' : ' readonly') + '></label><div class="dua"><label class="isian">Peran<select name="peran">' + opsi([['PIC', 'PIC'], ['ADMIN', 'Admin']], a.peran) + '</select></label><label class="isian">Nama PIC<select name="pic">' + opsi([['', 'Bukan PIC']].concat(D.atur.pic), a.pic) + '</select></label></div><label class="isian">' + (b ? 'Kata sandi, minimal 8 karakter' : 'Kata sandi baru, kosongkan jika tidak diganti') + '<input type="password" name="sandi" minlength="8" autocomplete="new-password"' + (b ? ' required' : '') + '></label>' + (b ? '' : '<label class="baris"><input type="checkbox" name="aktif"' + (a.aktif ? ' checked' : '') + '>Akun aktif</label>') + '<button class="btn utama">Simpan akun</button></form>');
@@ -626,19 +664,20 @@ function ambilPIC(f) { return $$('input[name=_pic]:checked', f).map(function (c)
 aksi.catat = function () { dialog('Catat', '<div class="tumpuk"><button class="btn" data-a="kunjungan">Kunjungan</button><button class="btn" data-a="jual">Penjualan</button><button class="btn" data-a="formPT">Perusahaan baru</button></div>'); };
 aksi.kunjungan = function (e) {
   var k = e.dataset.k || '', foto = '', gps = null;
-  dialog('Catat kunjungan', '<form class="tumpuk"><div id="pt"></div>' + pilihPIC() + '<div class="dua"><label class="isian">Tanggal kunjungan<input type="date" name="tgl" required max="' + D.hariIni + '" value="' + D.hariIni + '"></label><label class="isian">Hasil<select name="hasil" required>' + opsi([['', 'Pilih hasil']].concat(D.atur.hasil), '') + '</select></label><label class="isian">Nama kontak<input name="kontak"></label><label class="isian">Nomor HP kontak<input name="hp" inputmode="tel"></label></div><label class="isian">Kebutuhan atau catatan<textarea name="butuh"></textarea></label><label class="isian">Tanggal tindak lanjut, jika ada<input type="date" name="lanjut"></label><label class="isian">Foto bukti<input type="file" accept="image/*" id="ft"></label><div class="baris"><button type="button" class="btn mini" id="gps">Pakai lokasi saya untuk pin</button><span class="kecil redup" id="ketGps">Tekan saat berada di lokasi perusahaan.</span></div><button class="btn utama">Simpan kunjungan</button></form>');
+  dialog('Catat kunjungan', '<form class="tumpuk"><div id="pt"></div>' + pilihPIC() + '<div class="dua"><label class="isian">Tanggal kunjungan<input type="date" name="tgl" required max="' + D.hariIni + '" value="' + D.hariIni + '"></label><label class="isian">Hasil<select name="hasil" required>' + opsi([['', 'Pilih hasil']].concat(D.atur.hasil), '') + '</select></label><label class="isian">Nama kontak<input name="kontak"></label><label class="isian">Nomor HP kontak<input name="hp" inputmode="tel"></label></div><label class="isian">Kebutuhan atau catatan<textarea name="butuh"></textarea></label><label class="isian">Tanggal tindak lanjut, jika ada<input type="date" name="lanjut"></label><label class="isian">Foto bukti (wajib)<input type="file" accept="image/*" id="ft"></label>' + (admin() ? '<label class="isian">Alasan tanpa foto, khusus Admin<input name="alasan" placeholder="Isi hanya jika tidak ada foto"></label>' : '') + '<div class="baris"><button type="button" class="btn mini" id="gps">Pakai lokasi saya</button><span class="kecil redup" id="ketGps">Opsional. Tekan hanya saat berada di perusahaan, karena pin di peta ikut dipindah.</span></div><button class="btn utama">Simpan kunjungan</button></form>');
   var f = $('#dlg form'); pemilih($('#pt'), k, function (x) { k = x; });
   $('#ft').onchange = function () { foto = ''; if (this.files[0]) kecilkan(this.files[0]).then(function (d) { foto = d; }).catch(function () { $('#ft').value = ''; kabar('Foto tidak bisa dibaca. Pilih file JPG atau PNG.', 1); }); };
   $('#gps').onclick = function () { var t = $('#ketGps'); if (!navigator.geolocation) return t.textContent = 'Perangkat ini tidak mendukung lokasi.'; t.textContent = 'Mencari lokasi…'; navigator.geolocation.getCurrentPosition(function (g) { gps = [g.coords.latitude, g.coords.longitude]; t.textContent = 'Lokasi didapat, akurasi sekitar ' + Math.round(g.coords.accuracy) + ' meter.'; }, function () { t.textContent = 'Lokasi tidak diizinkan. Pin bisa diatur dari halaman Peta.'; }, { enableHighAccuracy: true, timeout: 12000 }); };
   f.onsubmit = function (ev) {
     ev.preventDefault(); var d = nilai(f); d.k = k; d.pic = ambilPIC(f); d.foto = foto; if (gps) { d.lat = gps[0]; d.lng = gps[1]; }
     if (!k) return kabar('Pilih perusahaan dari daftar.', 1); if (!d.pic.length) return kabar('Pilih minimal satu PIC.', 1); if ($('#ft').files[0] && !foto) return kabar('Foto masih diproses. Coba lagi sebentar.', 1);
+    if (!foto && !(admin() && d.alasan.trim())) return kabar(admin() ? 'Lampirkan foto bukti atau tulis alasan tanpa foto.' : 'Foto bukti wajib dilampirkan.', 1);
     delete d._pic; proses(f, function () { return kirim('kunjunganSimpan', d).then(tutup); });
   };
 };
 aksi.jual = function (e) {
   var k = e.dataset.k || '';
-  dialog('Catat penjualan', '<form class="tumpuk"><div id="pt"></div>' + pilihPIC() + '<div class="dua"><label class="isian">Tanggal<input type="date" name="tgl" required max="' + D.hariIni + '" value="' + D.hariIni + '"></label><label class="isian">Nomor struk<input name="struk"></label></div><label class="isian">Nilai (Rp)<input name="nilai" required inputmode="numeric" placeholder="0"></label><label class="isian">Catatan<input name="catatan"></label><button class="btn utama">Simpan penjualan</button></form>');
+  dialog('Catat penjualan', '<form class="tumpuk"><div id="pt"></div>' + pilihPIC() + '<div class="dua"><label class="isian">Tanggal<input type="date" name="tgl" required max="' + D.hariIni + '" value="' + D.hariIni + '"></label><label class="isian">Nomor struk (wajib)<input name="struk" required minlength="5" placeholder="2P.78.20261223.15"></label></div><label class="isian">Nilai (Rp)<input name="nilai" required inputmode="numeric" placeholder="0"></label><label class="isian">Catatan<input name="catatan"></label><button class="btn utama">Simpan penjualan</button></form>');
   var f = $('#dlg form'); pemilih($('#pt'), k, function (x) { k = x; });
   f.nilai.oninput = function () { var n = this.value.replace(/\D/g, ''); this.value = n ? Number(n).toLocaleString('id-ID') : ''; };
   f.onsubmit = function (ev) { ev.preventDefault(); var d = nilai(f); d.k = k; d.pic = ambilPIC(f); d.nilai = Number(d.nilai.replace(/\D/g, '')); if (!k) return kabar('Pilih perusahaan dari daftar.', 1); if (!d.pic.length) return kabar('Pilih minimal satu PIC.', 1); delete d._pic; proses(f, function () { return kirim('penjualanSimpan', d).then(tutup); }); };
@@ -659,7 +698,7 @@ aksi.tutup = tutup;
 function ke(h) { hal = h; tampil(); window.scrollTo(0, 0); }
 aksi.ke = function (e) { tutup(); ke(e.dataset.h); };
 aksi.lain = function () { dialog('Menu', '<div class="tumpuk">' + MENU.filter(function (m) { return m[3] && (m[0] !== 'pengaturan' || admin()); }).map(function (m) { return '<button class="btn" data-a="ke" data-h="' + m[0] + '">' + m[1] + '</button>'; }).join('') + tombolPasang('btn') + '<button class="btn" data-a="segarkan">Muat ulang data</button><button class="btn merah" data-a="keluar">Keluar dari ' + esc(D.saya.u) + '</button></div>'); };
-aksi.segarkan = function () { tutup(); panggil('api', token, 'muat', {}).then(function (d) { terima(d); kabar('Data terbaru dimuat.'); }).catch(function (x) { kabar(x.message, 1); }); };
+aksi.segarkan = function () { tutup(); panggil('api', token, 'muat', { segar: true }).then(function (d) { terima(d); kabar('Data terbaru dimuat.'); }).catch(function (x) { kabar(x.message, 1); }); };
 aksi.keluar = function () { var t = token; keluar(); panggil('apiKeluar', t).catch(function () {}); };
 function ikon(d) { return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg>'; }
 function tampil() {
@@ -693,7 +732,7 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catc
 
 /* ===== MASUK ===== */
 function mulai(d) { $('#masuk').hidden = true; $('#masuk').innerHTML = ''; $('#app').hidden = false; hal = 'beranda'; terima(d); }
-function keluar() { token = ''; simpanLokal('os_token', ''); tutup(); $('#app').hidden = true; layarMasuk(); }
+function keluar() { token = ''; simpanLokal('os_token', ''); simpanLokal('maco_data', ''); tutup(); $('#app').hidden = true; layarMasuk(); }
 function layarMasuk(pertama) {
   var m = $('#masuk'); m.hidden = false;
   m.innerHTML = pertama ?
@@ -702,17 +741,37 @@ function layarMasuk(pertama) {
   var f = $('form', m), lihat = $('#lihat');
   if (lihat) lihat.onchange = function () { f.sandi.type = lihat.checked ? 'text' : 'password'; };
   f.onsubmit = function (e) {
-    e.preventDefault(); var d = nilai(f), b = $('button', f); b.disabled = true;
+    e.preventDefault(); var d = nilai(f), b = $('button.utama', f), t = b.textContent; b.disabled = true; b.textContent = 'Memuat data…';
     (pertama ? panggil('apiAdminPertama', d.kode, d) : Promise.resolve()).then(function () { pertama = false; return panggil('apiLogin', d.username, d.sandi); })
-      .then(function (r) { token = r.token; simpanLokal('os_token', token); mulai(r.data); }).catch(function (x) { b.disabled = false; kabar(x.message, 1); });
+      .then(function (r) { token = r.token; simpanLokal('os_token', token); mulai(r.data); }).catch(function (x) { b.disabled = false; b.textContent = t; kabar(x.message, 1); });
   };
 }
-(function () {
-  sibuk(0); token = bacaLokal('os_token');
-  (token ? panggil('api', token, 'muat', {}).then(mulai) : Promise.reject(new Error(''))).catch(function () {
-    panggil('apiAwal').then(function (a) { if (!a.siap) { $('#masuk').hidden = false; $('#masuk').innerHTML = '<form><h1>Belum disiapkan</h1><p>Jalankan fungsi setupAplikasi dari editor Apps Script, lalu muat ulang halaman ini.</p></form>'; } else layarMasuk(!a.adaAkun); }).catch(function (x) { $('#masuk').hidden = false; $('#masuk').innerHTML = '<form><h1 class="nama">MACO</h1><p>' + esc(x.message) + '</p><button class="btn utama">Coba lagi</button></form>'; $('#masuk form').onsubmit = function (e) { e.preventDefault(); location.reload(); }; });
+/* Simpan data terakhir di perangkat ini supaya aplikasi langsung terbuka. Dihapus saat keluar. */
+function simpanData(d) { var s = {}; Object.keys(d).forEach(function (k) { if (k !== 'akun') s[k] = d[k]; }); simpanLokal('maco_data', JSON.stringify(s)); }
+/* Data terbaru datang di belakang layar. Posisi peta yang sedang dilihat tidak diubah. */
+function perbarui(d) { if (hal === 'peta' && peta) { diam = true; terima(d); diam = false; isiPeta(); } else terima(d); }
+function layarAwal() {
+  layarMasuk();
+  panggil('apiAwal').then(function (a) {
+    if (!a.siap) $('#masuk').innerHTML = '<form><h1>Belum disiapkan</h1><p>Jalankan fungsi setupAplikasi dari editor Apps Script, lalu muat ulang halaman ini.</p></form>';
+    else if (!a.adaAkun) layarMasuk(true);
+  }).catch(function (x) { kabar(x.message, 1); });
+}
+function buka() {
+  var lama = null, m = $('#masuk'), n = ubahN;
+  token = bacaLokal('os_token');
+  if (!token) return layarAwal();
+  try { lama = JSON.parse(bacaLokal('maco_data')); } catch (e) {}
+  if (lama) { var h = new Date(); lama.hariIni = new Date(h - h.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); if (lama.saya.peran === 'ADMIN') lama.akun = []; lama.siap = 1; mulai(lama); }
+  else { m.hidden = false; m.innerHTML = '<form><h1 class="nama">MACO</h1><p>Memuat data…</p></form>'; }
+  panggil('api', token, 'muat', {}).then(function (d) { if (!token) return; if (!lama) mulai(d); else if (n === ubahN) perbarui(d); }).catch(function (x) {
+    if (!token) return kabar(x.message, 1);
+    if (lama) return kabar('Menampilkan data terakhir. ' + x.message, 1);
+    m.innerHTML = '<form><h1 class="nama">MACO</h1><p>' + esc(x.message) + '</p><button class="btn utama">Coba lagi</button></form>';
+    $('form', m).onsubmit = function (e) { e.preventDefault(); buka(); };
   });
-})();
+}
+sibuk(0); buka();
 </script>
 </body>
 </html>
