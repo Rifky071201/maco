@@ -1,0 +1,30 @@
+{
+  "id": "./",
+  "name": "MACO - Mapping Area Customer Outsale",
+  "short_name": "MACO",
+  "description": "Aplikasi outsale AZKO Living Plaza Puri",
+  "lang": "id",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0E3A86",
+  "theme_color": "#0E3A86",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
