@@ -82,6 +82,7 @@ main{padding:24px 28px 96px;max-width:1240px;width:100%}
 
 .daftar{list-style:none;margin:0;padding:0} .daftar>li{padding:11px 0;border-top:1px solid var(--garis);display:flex;gap:12px;align-items:center;justify-content:space-between} .daftar>li:first-child{border-top:0}
 .daftar .tautan{display:block;overflow-wrap:anywhere}
+.tombol{flex-wrap:nowrap}
 .geser{overflow-x:auto} table{border-collapse:collapse;width:100%} th{font-size:13px;color:var(--redup);font-weight:600;text-align:left;white-space:nowrap}
 th,td{padding:9px 12px 9px 0;border-bottom:1px solid var(--garis);vertical-align:top} td.kanan,th.kanan{padding-right:0;padding-left:12px;white-space:nowrap} tbody tr:last-child td{border-bottom:0}
 .jalur{height:9px;background:var(--latar);border-radius:5px;overflow:hidden;min-width:70px} .jalur i{display:block;height:100%;background:var(--navy)}
@@ -110,11 +111,26 @@ nav .merek b{display:block;font-size:29px;letter-spacing:-.04em;line-height:1} n
 #masuk .nama{font-size:50px;line-height:.95;font-weight:800;letter-spacing:-.045em;color:var(--navy)}
 
 /* peta */
-#peta{height:calc(100vh - 208px);min-height:430px;border-radius:12px;border:1px solid var(--garis);z-index:0;background:#DDE5EC}
+#peta{height:max(560px,calc(100vh - 150px));border-radius:12px;border:1px solid var(--garis);z-index:0;background:#DDE5EC}
 .saring{display:flex;gap:7px;flex-wrap:wrap} .cip{border:1px solid var(--garis);background:#fff;border-radius:18px;padding:5px 12px;min-height:36px;display:inline-flex;gap:7px;align-items:center;font-weight:600;font-size:13.5px}
-.cip.mati{opacity:.45;text-decoration:line-through} .cip.pilih{background:var(--navy);border-color:var(--navy);color:#fff}
+.cip.pilih{background:var(--navy);border-color:var(--navy);color:#fff}
 .pin{border-radius:50%;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.45);width:18px;height:18px} .pin.kira{opacity:.82;border-style:dashed} .pin.lama{box-shadow:0 0 0 3px var(--lama)}
-.gugus{background:var(--navy);color:#fff;border-radius:50%;display:grid;place-items:center;font-weight:700;border:3px solid rgba(255,255,255,.85);font-size:13px}
+.gugus{border-radius:50%;display:grid;place-items:center;box-shadow:0 1px 5px rgba(0,0,0,.4)} .gugus span{width:calc(100% - 14px);height:calc(100% - 14px);border-radius:50%;background:#fff;color:var(--teks);display:grid;place-items:center;font-weight:800;font-size:13px}
+.lencana{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:7px;color:#fff;flex:none} .lencana svg,.pinJ svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round} .lencana b,.pinJ b{font-size:13px;color:#fff}
+.pinJ{width:30px;height:30px;border-radius:9px;border:2px solid #fff;display:grid;place-items:center;position:relative;box-shadow:0 1px 5px rgba(0,0,0,.45)} .pinJ i{position:absolute;right:-6px;top:-6px;width:13px;height:13px;border-radius:50%;border:2px solid #fff} .pinJ.kira{border-style:dashed} .pinJ.lama{box-shadow:0 0 0 3px var(--lama)}
+.pinToko{width:40px;height:40px;border-radius:50% 50% 50% 4px;background:var(--merah);border:3px solid #fff;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.5)} .pinToko svg{width:21px;height:21px;fill:none;stroke:#fff;stroke-width:2;stroke-linejoin:round}
+.labelRadius{background:var(--navy);color:#fff;border-radius:10px;font-weight:700;font-size:12px;line-height:20px;text-align:center}
+.atasPeta{flex-wrap:nowrap} .ruas{display:inline-flex;background:#E1E8F2;border-radius:10px;padding:3px;flex:none} .ruas button{border:0;background:none;border-radius:8px;padding:7px 13px;min-height:36px;font-weight:600;font-size:14px;white-space:nowrap} .ruas button[aria-pressed=true]{background:#fff;color:var(--navy);box-shadow:0 1px 3px rgba(20,45,78,.2)}
+#legenda .lencana{width:22px;height:22px;margin-left:-5px} .cip .angka{font-weight:800} .pisah{flex-basis:100%;height:0}
+.petaPanel{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:14px} .panel{height:max(560px,calc(100vh - 150px));display:flex;flex-direction:column;padding:14px} .panel>.ruas{display:flex} .panel>.ruas button{flex:1} .isiPanel{overflow:auto;flex:1;margin-top:12px;padding-bottom:64px}
+.fakta.f2{grid-template-columns:1fr 1fr}
+.matriks{table-layout:fixed;margin-top:8px} .matriks th,.matriks td{padding:2px;border:0;text-align:center;vertical-align:middle} .matriks tr>:first-child{width:86px;text-align:left} .matriks tr>:last-child{width:40px;font-size:13px} .matriks button{border:0;border-radius:6px;width:100%;min-height:36px;padding:0;background:none;font-weight:700;font-size:13px;font-variant-numeric:tabular-nums} .matriks thead button{display:grid;justify-items:center;gap:2px} .matriks small{font-size:11px;color:var(--redup)} .matriks tbody th button{text-align:left;font-size:13px;color:var(--teks);white-space:nowrap} .matriks button[aria-pressed=true]{outline:3px solid var(--merah);outline-offset:-1px} .matriks td button:not(:disabled):hover{filter:brightness(1.15)} .matriks button:disabled{cursor:default;opacity:.4}
+.kotakZ{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.simpul{margin:6px 0 0;padding-left:18px;display:grid;gap:7px;font-size:14px} .simpul .tautan{display:inline}
+.kepalaZ{font-size:14px;margin:0;padding:9px 0 5px;position:sticky;top:0;background:#fff;z-index:1}
+.barisPT{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;border:0;border-top:1px solid var(--garis);background:none;padding:9px 4px;text-align:left} .barisPT:hover{background:var(--birumuda)} .barisPT b{display:block;line-height:1.3} .barisPT small{color:var(--redup);font-size:13px} .kananPT{text-align:right;font-size:13px;white-space:nowrap}
+.duaTahap{display:grid;gap:12px} .tahapan{border:1px solid var(--garis);border-radius:10px;padding:13px 15px} .tahapan dl{margin:8px 0 0;display:grid;grid-template-columns:132px minmax(0,1fr);gap:6px 12px;font-size:14px} .tahapan dt{color:var(--redup)} .tahapan dd{margin:0} .sekalian{display:flex;gap:8px;align-items:center;margin-bottom:5px}
+.cek{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:5px;font-size:14px} .cek li{padding-left:24px;position:relative;color:var(--redup)} .cek li::before{content:"";position:absolute;left:3px;top:5px;width:11px;height:11px;border:2px solid #9DB0C4;border-radius:50%} .cek li.ok{color:var(--teks)} .cek li.ok::before{background:var(--rutin);border-color:var(--rutin)}
 .leaflet-container{font:inherit;font-size:14px} .leaflet-popup-content{margin:14px 16px;width:250px!important} .leaflet-popup-content p{margin:5px 0}
 
 dialog{border:0;border-radius:14px;padding:0;width:min(580px,calc(100vw - 20px));max-height:calc(100dvh - 24px);color:var(--teks)} dialog::backdrop{background:rgba(13,30,54,.55)}
@@ -135,7 +151,8 @@ dialog .badan{padding:16px 20px 22px} .tutup{border:0;background:var(--latar);bo
   #catat{right:14px;bottom:calc(84px + env(safe-area-inset-bottom,0px))} #kabar{bottom:148px}
   .sampul{grid-template-columns:minmax(0,1fr)} .sampul .gambar{order:-1;height:200px;border-bottom:6px solid var(--merah)} .sampul .gambar::before,.sampul .nama::before{display:none} .sampul .gambar img,.sampul .gambar svg.titikpeta{clip-path:none} .sampul .teks{padding:20px 18px} .sampul .nama{font-size:46px} .sampul h1{margin-top:16px}
   .kartu.ringkas{grid-template-columns:1fr 1fr;padding:0} .ringkas>div{padding:13px 15px} .ringkas>div:nth-child(odd){border-left:0} .ringkas>div:nth-child(n+3){border-top:1px solid var(--garis)} .ringkas b{font-size:21px}
-  #peta{height:calc(100dvh - 330px);min-height:360px} .kartu{padding:15px} h1{font-size:22px}
+  .daftar>li.catatan{display:block} .catatan .tombol{margin-top:8px}
+  #peta{height:62dvh;min-height:360px} .petaPanel{grid-template-columns:minmax(0,1fr)} .panel{height:auto} .isiPanel{max-height:none;padding-bottom:0} .atasPeta{flex-wrap:wrap} .atasPeta .ruas{width:100%} .atasPeta .ruas button{flex:1;padding:7px 4px} .saring#legenda{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px} #legenda .cip{flex:none} .pisah{flex-basis:1px;flex:none;height:30px;background:var(--garis)} .tahapan dl{grid-template-columns:1fr;gap:1px} .tahapan dd{margin-bottom:7px} .kartu{padding:15px} h1{font-size:22px}
 }
 </style>
 </head>
@@ -181,7 +198,7 @@ var MENU = [
 var HARI = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'];
 var BLN = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
 
-var D = null, P = [], PK = {}, token = '', hal = 'beranda', aksi = {}, S = { kondisi: {}, lama: false, kat: '', cari: '', periode: 'semua', batas: 60 };
+var D = null, P = [], PK = {}, token = '', hal = 'beranda', aksi = {}, S = { kondisi: {}, lama: false, kat: '', cari: '', zona: '', tahap: 'semua', panel: 'analisis', ukur: 'jumlah', periode: 'semua', batas: 60 };
 
 /* ===== ALAT BANTU ===== */
 function $(s, r) { return (r || document).querySelector(s); }
@@ -247,6 +264,8 @@ function jarak(a, b) { var x = (b[1] - a[1]) * 111.3 * Math.cos(a[0] * Math.PI /
 var diam = false, ubahN = 0;
 function terima(d) {
   if (!d.siap) { simpanData(d); d.siap = 1; }
+  // Data dari versi sebelumnya belum punya titik toko dan radius.
+  d.atur.toko = d.atur.toko || [-6.188482, 106.737976]; d.atur.radius_km = d.atur.radius_km || 5;
   D = d; PK = {}; P = d.perusahaan;
   P.forEach(function (p) { PK[p.k] = p; p.kj = []; p.jl = []; p.jd = []; });
   var urut = function (a, b) { return a.tgl < b.tgl ? 1 : -1; };
@@ -271,6 +290,9 @@ function hitung(p) {
   if (D.lokasi[p.k]) { p.pos = D.lokasi[p.k].slice(0, 2); p.tepat = D.lokasi[p.k][2]; }
   else if ((w = tebakLokasi(p.alamat))) { u = acak(p.k) * 6.283; var r = .0012 + acak(p.k + 'r') * .0035; p.pos = [w[3] + r * Math.sin(u), w[4] + r * Math.cos(u)]; p.wil = w; p.tepat = ''; }
   else { p.pos = null; p.tepat = ''; }
+  p.kode = jenis(p.kat).kode + '-' + ('00' + (p.baris - 4)).slice(-3); // nomor urut di tab kategorinya
+  p.jarak = p.pos ? jarak(a.toko, p.pos) : null;
+  p.zona = p.jarak === null ? -1 : Math.min(3, Math.floor(p.jarak / a.radius_km));
 }
 /* Skor prioritas kunjungan. Ubah angkanya untuk mengubah urutan prioritas. */
 function prioritas(p) {
@@ -346,14 +368,14 @@ aksi.sampul = function () {
   if (s) $('#lepas').onclick = function () { yakin('Lepas foto toko dari Beranda?', 'Lepas foto', function () { return kirim('sampulSimpan', { hapus: true }).then(function () { fotoToko = null; simpanLokal('maco_foto', ''); }); }); };
 };
 function ringkasan() {
-  var b = D.hariIni.slice(0, 7), K = D.kunjungan.filter(function (x) { return x.tgl.slice(0, 7) === b; }), J = D.penjualan.filter(function (x) { return x.tgl.slice(0, 7) === b; });
+  var b = D.hariIni.slice(0, 7), K = D.kunjungan.filter(function (x) { return x.tgl.slice(0, 7) === b; }), J = D.penjualan.filter(function (x) { return !x.tutup && x.tgl.slice(0, 7) === b; });
   var top = peringkat(K, function (x) { return x.pic.map(function (n) { return [n, 1]; }); })[0];
   var R = D.rekap.filter(function (r) { return r.sales > 0; }), jual = jumlah(R, function (r) { return r.sales; }), tar = jumlah(R, function (r) { return r.target; });
   function kotak(j, n, k) { return '<div><span class="kecil redup">' + j + '</span><b class="angka">' + n + '</b><span class="kecil redup">' + k + '</span></div>'; }
   return '<section class="kartu ringkas">' + kotak('Kunjungan bulan ini', K.length, 'oleh semua PIC') +
-    kotak('Penjualan bulan ini', rpS(jumlah(J, function (x) { return x.nilai; })), J.length + ' transaksi di MACO') +
+    kotak(admin() ? 'Penjualan bulan ini' : 'Penjualanku bulan ini', rpS(jumlah(J, function (x) { return x.nilai; })), J.length + ' transaksi di MACO') +
     kotak('PIC paling aktif', top ? esc(top[0]) : '–', top ? top[1] + ' kunjungan bulan ini' : 'Belum ada kunjungan') +
-    kotak('Sales project', rpS(jual), R.length ? (tar ? Math.round(jual / tar * 100) + '% dari target, ' : '') + esc(R[0].bln.slice(0, 3) + '–' + R[R.length - 1].bln.slice(0, 3)) : 'Tab REKAP masih kosong') + '</section>';
+    (!admin() ? kotak('Kunjunganku bulan ini', K.filter(function (x) { return x.pic.indexOf(D.saya.pic) >= 0; }).length, 'dari ' + K.length + ' kunjungan tim') : kotak('Sales project', rpS(jual), R.length ? (tar ? Math.round(jual / tar * 100) + '% dari target, ' : '') + esc(R[0].bln.slice(0, 3) + '–' + R[R.length - 1].bln.slice(0, 3)) : 'Tab REKAP masih kosong')) + '</section>';
 }
 HAL.beranda = function () {
   var hit = {}, lama = 0; Object.keys(KONDISI).forEach(function (k) { hit[k] = 0; });
@@ -374,8 +396,8 @@ HAL.beranda = function () {
     (telat ? '<p class="info">' + telat + ' kunjungan terjadwal sudah lewat tanggalnya dan belum ditandai.</p>' : '') + '</section>' +
     '<section class="kartu"><h2>Prioritas</h2>' + (prio.length ? '<ul class="daftar">' + prio.map(function (x) { return '<li><div>' + namaPT(x.p) + '<span class="kecil redup">' + esc(x.s[1]) + '</span></div>' + titik(x.p) + '</li>'; }).join('') + '</ul>' : '<p class="kosong">Belum ada yang mendesak. Daftar ini terisi saat ada pelanggan mulai jarang belanja, tindak lanjut jatuh tempo, atau perusahaan yang lama tidak dikunjungi.</p>') +
     (th.length ? '<h2 style="margin-top:14px">Tindak lanjut</h2><ul class="daftar">' + th.slice(0, 5).map(function (p) { return '<li><div>' + namaPT(p) + '<span class="kecil redup">' + esc(p.kj[0].kontak || '') + '</span></div><span class="kecil">' + lalu(p.lanjut) + '</span></li>'; }).join('') + '</ul>' : '') + '</section></div>' +
-    '<div class="kolom2"><section class="kartu"><h2>Sales project per bulan</h2><p class="kecil redup">Dari tab REKAP</p>' + grafikRekap() + '</section>' +
-    '<section class="kartu"><h2>Progress per kategori</h2><div class="geser"><table><tbody>' + D.kategori.map(function (k) { var s = P.filter(function (p) { return p.kat === k; }), n = s.filter(function (p) { return p.kondisi !== 'baru'; }).length; return '<tr><td>' + esc(k) + '</td><td style="width:34%;vertical-align:middle"><div class="jalur"><i style="width:' + (s.length ? n / s.length * 100 : 0) + '%"></i></div></td><td class="kanan angka">' + n + ' / ' + s.length + '</td></tr>'; }).join('') + '</tbody></table></div></section></div>';
+    '<div' + (admin() ? ' class="kolom2"' : '') + '>' + (!admin() ? '' : '<section class="kartu"><h2>Sales project per bulan</h2><p class="kecil redup">Dari tab REKAP</p>' + grafikRekap() + '</section>') +
+    '<section class="kartu"><h2>Progress per kategori</h2><div class="geser"><table><tbody>' + D.kategori.map(function (k) { var s = P.filter(function (p) { return p.kat === k; }), n = s.filter(function (p) { return p.kondisi !== 'baru'; }).length; return '<tr><td><span class="baris" style="flex-wrap:nowrap">' + lencana(k) + esc(k) + '</span></td><td style="width:34%;vertical-align:middle"><div class="jalur"><i style="width:' + (s.length ? n / s.length * 100 : 0) + '%"></i></div></td><td class="kanan angka">' + n + ' / ' + s.length + '</td></tr>'; }).join('') + '</tbody></table></div></section></div>';
 };
 HAL.beranda.siap = muatFoto;
 function daftarJadwal(a) {
@@ -397,56 +419,224 @@ function grafikRekap() {
 }
 
 /* --- Peta --- */
-var peta, gugus, pinK = {};
+/* Kode tiap jenis perusahaan: [pola nama tab, kode, warna, ikon]. Tab baru yang tidak cocok memakai huruf depannya. */
+var JENIS = [
+  [/RESTO|RESTAURANT|KULINER|CAFE/i, 'RST', '#C2410C', 'M5 3v5a3 3 0 006 0V3M8 3v18M18 21V3c-2.5 1-4 4-4 8h4'],
+  [/HOTEL/i, 'HTL', '#6D28D9', 'M3 5v14M3 15h18v4M21 15v-2a4 4 0 00-4-4h-7v6M6.5 11.5h.01'],
+  [/PENDIDIKAN|SEKOLAH/i, 'EDU', '#0F766E', 'M12 5L2 10l10 5 10-5zM6 12.5V17c3 2.5 9 2.5 12 0v-4.5'],
+  [/KESEHATAN|KLINIK|RUMAH SAKIT/i, 'KES', '#BE185D', 'M9.5 4h5v5.5H20v5h-5.5V20h-5v-5.5H4v-5h5.5z'],
+  [/INSTANSI|KANTOR/i, 'KTR', '#334155', 'M5 21V4h9v17M14 9h5v12M3 21h18M8 8h3M8 12h3M8 16h3'],
+  [/OLAHRAGA|SPORT/i, 'OLR', '#4D7C0F', 'M3 9.5v5M6.5 6v12M17.5 6v12M21 9.5v5M6.5 12h11'],
+  [/IBADAH/i, 'IBD', '#A16207', 'M5 21V12a7 7 0 0114 0v9M3 21h18M9.5 21v-4a2.5 2.5 0 015 0v4M12 5V2']
+];
+function jenis(kat) {
+  var j = JENIS.filter(function (x) { return x[0].test(kat); })[0];
+  return j ? { kode: j[1], w: j[2], i: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + j[3] + '"/></svg>' } : { kode: kat.replace(/[^A-Za-z]/g, '').slice(0, 3).toUpperCase() || 'LLN', w: '#0369A1', i: '<b>' + esc(kat.charAt(0)) + '</b>' };
+}
+function lencana(kat) { var j = jenis(kat); return '<span class="lencana" style="background:' + j.w + '" title="' + esc(kat) + '">' + j.i + '</span>'; }
+function km(n) { return n.toLocaleString('id-ID', { maximumFractionDigits: 1, minimumFractionDigits: 1 }) + ' km'; }
+function jarakTeks(p) { return p.jarak === null ? 'Lokasi belum ada' : (p.tepat ? '' : '± ') + km(p.jarak); }
+/* Zona 0-2 = tiap radius_km dari toko, zona 3 = di luarnya. */
+var ZW = ['#0B2F73', '#2F74D0', '#7FB0EE', '#AEBBCB'];
+function zonaNama(z) { var r = D.atur.radius_km; return z < 0 ? 'Tanpa lokasi' : z === 3 ? '> ' + r * 3 + ' km' : r * z + '–' + r * (z + 1) + ' km'; }
+/* Pra = belum pernah dikunjungi atau punya jadwal ke depan. Pasca = sudah pernah dikunjungi. */
+function terjadwal(p) { return p.jd.filter(function (j) { return j.tgl >= D.hariIni && j.status === 'BELUM DIKUNJUNGI'; }).sort(function (a, b) { return a.tgl < b.tgl ? -1 : 1; })[0]; }
+function cocokTahap(p, t) { return t === 'pra' ? p.kondisi === 'baru' || !!terjadwal(p) : t === 'pasca' ? p.kondisi !== 'baru' : true; }
+
+var peta, gugus, pinK = {}, pandang = null;
 HAL.peta = function () {
   var est = P.filter(function (p) { return !p.tepat && p.wil; }).length;
   return judul('Peta perusahaan', '<span id="nPeta"></span>', admin() && est ? '<button class="btn" data-a="rapikan">Rapikan ' + est + ' lokasi</button>' : '') +
-    '<div class="baris" style="flex-wrap:nowrap"><input id="cariPeta" type="search" placeholder="Cari nama atau alamat" aria-label="Cari di peta" value="' + esc(S.cari) + '"><select id="katPeta" aria-label="Kategori">' + opsi([['', 'Semua kategori']].concat(D.kategori), S.kat) + '</select></div>' +
-    '<div class="saring">' + Object.keys(KONDISI).map(function (k) { return '<button class="cip' + (S.kondisi[k] ? ' mati' : '') + '" data-a="saring" data-k="' + k + '" title="' + KONDISI[k].t(D.atur) + '" aria-pressed="' + !S.kondisi[k] + '"><i class="titik" style="background:' + KONDISI[k].w + '"></i>' + KONDISI[k].n + '</button>'; }).join('') +
-    '<button class="cip' + (S.lama ? ' pilih' : '') + '" data-a="saringLama" aria-pressed="' + S.lama + '"><i class="titik lama" style="background:#fff;margin:0 3px"></i>Hanya yang lama tidak dikunjungi</button></div>' +
-    '<div id="peta"></div><p class="kecil redup">Pin bergaris putus-putus masih perkiraan di tengah kelurahan. Buka pin lalu pilih Atur pin untuk menggeser ke titik yang benar.</p>';
+    '<div class="baris atasPeta"><input id="cariPeta" type="search" placeholder="Cari nama, alamat, atau kode" aria-label="Cari di peta" value="' + esc(S.cari) + '"><div class="ruas" role="group" aria-label="Tahap kunjungan">' + [['semua', 'Semua'], ['pra', 'Pra kunjungan'], ['pasca', 'Pasca kunjungan']].map(function (t) { return '<button data-a="tahap" data-t="' + t[0] + '" aria-pressed="' + (S.tahap === t[0]) + '">' + t[1] + '</button>'; }).join('') + '</div></div>' +
+    '<div class="saring" id="legenda"></div>' +
+    '<div class="petaPanel"><div id="peta"></div><section class="kartu panel" id="panel" aria-label="Analisis"></section></div>' +
+    '<p class="kecil redup">Warna dan ikon pin = jenis perusahaan. Titik kecil di sudutnya = kondisi. Tanda ± dan garis putus-putus berarti lokasi masih perkiraan kelurahan, jadi zona radiusnya bisa meleset. Betulkan lewat Atur pin.</p>';
 };
 HAL.peta.siap = function () {
+  gambarPanel();
   if (!window.L) { $('#peta').innerHTML = '<p style="padding:20px">Peta gagal dimuat. Periksa koneksi internet lalu muat ulang.</p>'; return; }
-  peta = L.map('peta').setView([-6.188, 106.745], 13);
+  var T = D.atur.toko, r = D.atur.radius_km * 1000;
+  peta = L.map('peta').setView(T, 13);
   var o = { referrerPolicy: 'strict-origin-when-cross-origin', attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a>', maxZoom: 19 };
   var utama = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', o).addTo(peta), cadang = L.tileLayer('https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png', o), gagal = 0;
-  L.control.layers({ 'Standar': utama, 'Alternatif': cadang }).addTo(peta);
   utama.on('tileerror', function () { if (++gagal === 6 && peta.hasLayer(utama)) { peta.removeLayer(utama); cadang.addTo(peta); } });
-  gugus = L.markerClusterGroup({ maxClusterRadius: 38, showCoverageOnHover: false, iconCreateFunction: function (c) { var n = c.getChildCount(), s = n < 10 ? 32 : n < 50 ? 40 : 48; return L.divIcon({ html: '<div class="gugus" style="width:' + s + 'px;height:' + s + 'px">' + n + '</div>', className: '', iconSize: [s, s] }); } }).addTo(peta);
-  isiPeta(true);
+  var cincin = L.layerGroup([3, 2, 1].map(function (n) { return L.circle(T, { radius: r * n, interactive: false, color: '#0E3A86', weight: n === 1 ? 2.5 : 1.8, dashArray: n === 1 ? '' : '7 6', opacity: .75, fillColor: '#1558C0', fillOpacity: .035 }); }).concat([1, 2, 3].map(function (n) {
+    return L.marker([T[0] + D.atur.radius_km * n / 110.6, T[1]], { interactive: false, keyboard: false, zIndexOffset: 1500, icon: L.divIcon({ className: '', iconSize: [58, 20], html: '<div class="labelRadius">' + D.atur.radius_km * n + ' km</div>' }) });
+  }))).addTo(peta);
+  L.control.layers({ 'Standar': utama, 'Alternatif': cadang }, { 'Lingkaran radius': cincin }).addTo(peta);
+  L.marker(T, { zIndexOffset: 2000, title: 'AZKO Living Plaza Puri', icon: L.divIcon({ className: '', iconSize: [40, 40], iconAnchor: [2, 40], popupAnchor: [18, -36], html: '<div class="pinToko"><svg viewBox="0 0 24 24"><path d="M4 10v10h16V10M3 10l2-6h14l2 6zM9 20v-6h6v6"/></svg></div>' }) }).addTo(peta)
+    .bindPopup('<b>AZKO Living Plaza Puri</b><p>Pusat radius. Setiap lingkaran berjarak ' + D.atur.radius_km + ' km, dihitung garis lurus.</p>' + (admin() ? '<button class="btn mini" data-a="geserToko">Geser titik toko</button>' : ''));
+  gugus = L.markerClusterGroup({ maxClusterRadius: 46, showCoverageOnHover: false, iconCreateFunction: ikonGugus }).addTo(peta);
+  if (pandang) { peta.setView(pandang[0], pandang[1], { animate: false }); isiPeta(); } else isiPeta(true);
 };
-function saringP() { var q = rapi(S.cari); return P.filter(function (p) { return !S.kondisi[p.kondisi] && (!S.lama || p.lama) && (!S.kat || p.kat === S.kat) && (!q || rapi(p.nama + ' ' + p.alamat).indexOf(q) >= 0); }); }
+/* Cincin di tepi gugus menunjukkan perbandingan jenis perusahaan di dalamnya. */
+function ikonGugus(c) {
+  var a = c.getAllChildMarkers(), n = a.length, s = n < 10 ? 38 : n < 50 ? 46 : 56, h = {}, sudut = 0;
+  a.forEach(function (m) { h[m.options.warna] = (h[m.options.warna] || 0) + 1; });
+  var g = Object.keys(h).sort(function (x, y) { return h[y] - h[x]; }).map(function (w) { var d = sudut; sudut += h[w] / n * 360; return w + ' ' + d.toFixed(1) + 'deg ' + sudut.toFixed(1) + 'deg'; }).join(',');
+  return L.divIcon({ className: '', iconSize: [s, s], html: '<div class="gugus" style="width:' + s + 'px;height:' + s + 'px;background:conic-gradient(' + g + ')"><span>' + n + '</span></div>' });
+}
+/* Kondisi yang dipilih ditampilkan. Tidak ada yang dipilih = semua tampil. */
+function saringP() {
+  var q = rapi(S.cari), ada = Object.keys(S.kondisi).some(function (k) { return S.kondisi[k]; });
+  return P.filter(function (p) { return (!ada || S.kondisi[p.kondisi]) && (!S.lama || p.lama) && (!S.kat || p.kat === S.kat) && (!q || rapi(p.kode + ' ' + p.nama + ' ' + p.alamat).indexOf(q) >= 0); });
+}
+function saringPeta(kecuali) {
+  var kat = S.kat; if (kecuali) S.kat = ''; var a = saringP(); S.kat = kat;
+  return a.filter(function (p) { return cocokTahap(p, S.tahap) && (kecuali || S.zona === '' || p.zona === S.zona); });
+}
+function adaSaringan() { return S.cari || S.kat || S.lama || S.zona !== '' || S.tahap !== 'semua' || Object.keys(S.kondisi).some(function (k) { return S.kondisi[k]; }); }
+function bersihkan() { S.kondisi = {}; S.lama = false; S.kat = ''; S.cari = ''; S.zona = ''; S.tahap = 'semua'; }
 function isiPeta(muat) {
+  gambarPanel();
   if (!gugus) return; gugus.clearLayers(); pinK = {};
-  var a = saringP(), b = a.filter(function (p) { return p.pos; });
+  var b = saringPeta().filter(function (p) { return p.pos; });
   gugus.addLayers(b.map(function (p) {
-    var m = L.marker(p.pos, { title: p.nama, alt: p.nama + ', ' + KONDISI[p.kondisi].n, icon: L.divIcon({ className: '', iconSize: [18, 18], html: '<div class="pin' + (p.tepat ? '' : ' kira') + (p.lama ? ' lama' : '') + '" style="background:' + KONDISI[p.kondisi].w + '"></div>' }) });
+    var j = jenis(p.kat), m = L.marker(p.pos, { warna: j.w, title: p.nama, alt: p.nama + ', ' + p.kat + ', ' + KONDISI[p.kondisi].n, icon: L.divIcon({ className: '', iconSize: [30, 30], popupAnchor: [0, -12], html: '<div class="pinJ' + (p.tepat ? '' : ' kira') + (p.lama ? ' lama' : '') + '" style="background:' + j.w + '">' + j.i + '<i style="background:' + KONDISI[p.kondisi].w + '"></i></div>' }) });
     m.bindPopup(function () { return popup(p); }); return pinK[p.k] = m;
   }));
-  $('#nPeta').textContent = b.length + ' perusahaan tampil' + (a.length > b.length ? ', ' + (a.length - b.length) + ' tanpa lokasi' : '');
-  if (muat && b.length) peta.fitBounds(L.latLngBounds(b.map(function (p) { return p.pos; })), { maxZoom: 16, padding: [24, 24], animate: false });
+  if (!muat) return;
+  if (!adaSaringan() || !b.length) peta.fitBounds(L.latLng(D.atur.toko).toBounds(D.atur.radius_km * 4000), { animate: false });
+  else peta.fitBounds(L.latLngBounds(b.map(function (p) { return p.pos; }).concat([D.atur.toko])), { maxZoom: 16, padding: [30, 30], animate: false });
 }
 function popup(p) {
-  return '<b style="font-size:16px;line-height:1.25;display:block">' + esc(p.nama) + '</b><p>' + label(p) + '</p><p class="redup">' + esc(p.kat) + '</p>' +
-    '<p>Kunjungan: <b>' + (p.akhirK ? lalu(p.akhirK) : p.sudah ? 'pernah, tanggal tidak tercatat' : 'belum ada') + '</b><br>Belanja: <b>' + (p.akhirJ ? rpS(p.total) + ', ' + lalu(p.akhirJ) : 'belum ada') + '</b></p>' +
+  return '<div class="baris" style="flex-wrap:nowrap;align-items:start">' + lencana(p.kat) + '<b style="font-size:16px;line-height:1.25">' + esc(p.nama) + '</b></div><p class="redup kecil">' + p.kode + ', ' + esc(p.kat) + '</p><p>' + label(p) + '</p>' +
+    '<p>Jarak dari toko: <b>' + jarakTeks(p) + '</b><br>Kunjungan: <b>' + (p.akhirK ? lalu(p.akhirK) : p.sudah ? 'pernah, tanggal tidak tercatat' : 'belum ada') + '</b><br>Belanja: <b>' + (p.akhirJ ? (admin() ? rpS(p.total) + ', ' : '') + lalu(p.akhirJ) : 'belum ada') + '</b></p>' +
     '<div class="baris"><button class="btn mini utama" data-a="kunjungan" data-k="' + esc(p.k) + '">Catat</button><button class="btn mini" data-a="detail" data-k="' + esc(p.k) + '">Detail</button><button class="btn mini" data-a="aturPin" data-k="' + esc(p.k) + '">Atur pin</button></div>';
 }
-aksi.kePeta = function (e) { S.kondisi = {}; S.lama = false; S.kat = ''; S.cari = ''; if (e.dataset.k === 'lama') S.lama = true; else Object.keys(KONDISI).forEach(function (k) { if (k !== e.dataset.k) S.kondisi[k] = 1; }); ke('peta'); };
-aksi.saring = function (e) { var k = e.dataset.k; S.kondisi[k] = !S.kondisi[k]; e.classList.toggle('mati'); e.setAttribute('aria-pressed', !S.kondisi[k]); isiPeta(); };
-aksi.saringLama = function (e) { S.lama = !S.lama; e.classList.toggle('pilih'); e.setAttribute('aria-pressed', S.lama); isiPeta(true); };
-aksi.lihatPeta = function (e) { var p = PK[e.dataset.k]; tutup(); S.kondisi = {}; S.lama = false; S.kat = ''; S.cari = ''; ke('peta'); if (peta && pinK[p.k]) gugus.zoomToShowLayer(pinK[p.k], function () { pinK[p.k].openPopup(); }); };
+
+/* --- Panel analisis: semua angka mengikuti saringan yang sedang aktif --- */
+var UKUR = { jumlah: 'Jumlah', belum: 'Belum dikunjungi', persen: '% dikunjungi' };
+function gambarPanel() {
+  var el = $('#panel'); if (!el) return;
+  var a = saringPeta(), luas = saringPeta(true), per = {};
+  luas.forEach(function (p) { if (S.zona === '' || p.zona === S.zona) per[p.kat] = (per[p.kat] || 0) + 1; });
+  $('#legenda').innerHTML = D.kategori.map(function (k) { return '<button class="cip' + (S.kat === k ? ' pilih' : '') + '" data-a="pilihKat" data-k="' + esc(k) + '" aria-pressed="' + (S.kat === k) + '">' + lencana(k) + esc(k) + ' <b class="angka">' + (per[k] || 0) + '</b></button>'; }).join('') + '<span class="pisah"></span>' +
+    Object.keys(KONDISI).map(function (k) { return '<button class="cip' + (S.kondisi[k] ? ' pilih' : '') + '" data-a="saring" data-k="' + k + '" title="' + KONDISI[k].t(D.atur) + '" aria-pressed="' + !!S.kondisi[k] + '"><i class="titik" style="background:' + KONDISI[k].w + '"></i>' + KONDISI[k].n + '</button>'; }).join('') +
+    '<button class="cip' + (S.lama ? ' pilih' : '') + '" data-a="saringLama" aria-pressed="' + S.lama + '"><i class="titik lama" style="background:#fff;margin:0 3px"></i>Lama tidak dikunjungi</button>';
+  var tanpa = a.filter(function (p) { return !p.pos; }).length;
+  $('#nPeta').innerHTML = a.length + ' dari ' + P.length + ' perusahaan' + (tanpa ? ', ' + tanpa + ' tanpa lokasi' : '') + (adaSaringan() ? ' <button class="tautan" data-a="bersih">Hapus saringan</button>' : '');
+  var gulir = $('.isiPanel', el), y = gulir && S.panel === 'daftar' ? gulir.scrollTop : 0;
+  el.innerHTML = '<div class="ruas" role="group" aria-label="Isi panel">' + [['analisis', 'Analisis'], ['daftar', 'Daftar (' + a.length + ')']].map(function (t) { return '<button data-a="panel" data-t="' + t[0] + '" aria-pressed="' + (S.panel === t[0]) + '">' + t[1] + '</button>'; }).join('') + '</div><div class="isiPanel">' + (S.panel === 'daftar' ? panelDaftar(a) : panelAnalisis(a, luas)) + '</div>';
+  if (y) $('.isiPanel', el).scrollTop = y;
+}
+function hitungSel(a) { var n = a.length, s = a.filter(function (p) { return p.kondisi !== 'baru'; }).length; return { n: n, s: s, v: S.ukur === 'jumlah' ? n : S.ukur === 'belum' ? n - s : n ? Math.round(s / n * 100) : null }; }
+function panelAnalisis(a, luas) {
+  var Z = [0, 1, 2, 3], sel = {}, maks = 1;
+  Z.forEach(function (z) { D.kategori.forEach(function (k) { var h = sel[z + k] = hitungSel(luas.filter(function (p) { return p.zona === z && p.kat === k; })); if (h.v > maks) maks = h.v; }); });
+  if (S.ukur === 'persen') maks = 100;
+  var persen = S.ukur === 'persen' ? '%' : '';
+  function kotakSel(z, k) {
+    var h = sel[z + k], t = h.v === null ? 0 : h.v / maks, on = S.zona === z && S.kat === k;
+    return '<td><button data-a="sel" data-z="' + z + '" data-k="' + esc(k) + '" aria-pressed="' + on + '"' + (h.n ? '' : ' disabled') + ' style="background:rgba(14,58,134,' + (h.n ? .06 + t * .84 : 0).toFixed(2) + ');color:' + (t > .45 ? '#fff' : 'var(--teks)') + '" title="' + esc(k) + ', ' + zonaNama(z) + ': ' + h.n + ' perusahaan, ' + h.s + ' sudah dikunjungi">' + (h.n ? h.v + persen : '·') + '</button></td>';
+  }
+  var f = faktaTahap(a);
+  return '<div class="fakta f2">' + f.map(function (x) { return '<div><span class="kecil redup">' + x[0] + '</span><b class="angka">' + x[1] + '</b></div>'; }).join('') + '</div>' +
+    '<div class="baris antara" style="margin-top:16px"><h2>Radius × jenis</h2>' + (S.tahap !== 'semua' ? '' : '<select id="ukur" aria-label="Angka yang ditampilkan" style="width:auto;min-height:34px;padding:4px 8px">' + opsi(Object.keys(UKUR).map(function (k) { return [k, UKUR[k]]; }), S.ukur) + '</select>') + '</div>' +
+    '<table class="matriks"><thead><tr><th></th>' + D.kategori.map(function (k) { return '<th><button data-a="pilihKat" data-k="' + esc(k) + '" title="' + esc(k) + '" aria-label="' + esc(k) + '" aria-pressed="' + (S.kat === k) + '">' + lencana(k) + '<small>' + jenis(k).kode + '</small></button></th>'; }).join('') + '<th>Total</th></tr></thead><tbody>' +
+    Z.map(function (z) { var h = hitungSel(luas.filter(function (p) { return p.zona === z; })); return '<tr><th><button data-a="pilihZona" data-z="' + z + '" aria-pressed="' + (S.zona === z) + '"><i class="kotakZ" style="background:' + ZW[z] + '"></i>' + zonaNama(z) + '</button></th>' + D.kategori.map(function (k) { return kotakSel(z, k); }).join('') + '<td class="angka"><b>' + (h.v === null ? '–' : h.v + persen) + '</b></td></tr>'; }).join('') + '</tbody></table>' +
+    '<p class="kecil redup" style="margin-top:6px">Klik angka, zona, atau ikon untuk menyaring peta. Klik lagi untuk membatalkan.</p>' +
+    '<h2 style="margin-top:16px">Kesimpulan</h2><ul class="simpul">' + simpulan(a, luas).map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>';
+}
+function faktaTahap(a) {
+  function n(f) { return a.filter(f).length; }
+  var kena = n(function (p) { return p.kondisi !== 'baru'; });
+  if (S.tahap === 'pra') return [['Perlu dikunjungi', a.length], ['Sudah terjadwal', n(terjadwal)], ['Dalam ' + D.atur.radius_km + ' km', n(function (p) { return p.zona === 0; })], ['Tanpa nomor telepon', n(function (p) { return !p.telp; })]];
+  if (S.tahap === 'pasca') return [['Sudah dikunjungi', a.length], ['Sudah belanja', n(function (p) { return p.jl.length; })], ['Tindak lanjut jatuh tempo', n(function (p) { return p.lanjut && p.lanjut <= D.hariIni; })], ['Lama tidak dikunjungi', n(function (p) { return p.lama; })]];
+  return [['Perusahaan', a.length], ['Sudah dikunjungi', kena + (a.length ? ' (' + Math.round(kena / a.length * 100) + '%)' : '')], ['Sudah belanja', n(function (p) { return p.jl.length; })], ['Dalam ' + D.atur.radius_km + ' km', n(function (p) { return p.zona === 0; })]];
+}
+/* Kalimat otomatis dari data yang sedang tampil. */
+function simpulan(a, luas) {
+  var o = [], baru = a.filter(function (p) { return p.kondisi === 'baru' && p.jarak !== null; }).sort(function (x, y) { return x.jarak - y.jarak; });
+  if (!a.length) return ['Tidak ada perusahaan yang cocok dengan saringan ini.'];
+  function terbanyak(b, f) { return peringkat(b, function (p) { return [[f(p), 1]]; })[0]; }
+  if (S.tahap !== 'pasca' && baru.length) {
+    var z = baru.filter(function (p) { return p.zona === baru[0].zona; }), t = terbanyak(z, function (p) { return p.kat; });
+    o.push('Di zona <b>' + zonaNama(baru[0].zona) + '</b> masih ada <b>' + z.length + '</b> perusahaan yang belum dikunjungi' + (S.kat ? '.' : ', terbanyak <b>' + esc(t[0]) + '</b> (' + t[1] + ').'));
+    o.push('Terdekat yang belum dikunjungi: ' + baru.slice(0, 3).map(function (p) { return namaPT(p) + ' (' + jarakTeks(p) + ')'; }).join(', ') + '.');
+  }
+  if (S.tahap !== 'pra' && !S.kat) {
+    var r = D.kategori.map(function (k) { var b = a.filter(function (p) { return p.kat === k; }); return [k, b.length, b.filter(function (p) { return p.kondisi !== 'baru'; }).length]; }).filter(function (x) { return x[1] >= 5; }).sort(function (x, y) { return x[2] / x[1] - y[2] / y[1]; });
+    if (S.tahap === 'semua' && r.length > 1) o.push('Cakupan kunjungan tertinggi: <b>' + esc(r[r.length - 1][0]) + '</b> (' + Math.round(r[r.length - 1][2] / r[r.length - 1][1] * 100) + '%). Terendah: <b>' + esc(r[0][0]) + '</b> (' + Math.round(r[0][2] / r[0][1] * 100) + '%).');
+  }
+  if (S.tahap === 'pasca') {
+    var jauh = a.filter(function (p) { return !p.jl.length; }).length, tl = a.filter(function (p) { return p.kj.length && !p.lanjut && !p.jl.length; }).length;
+    o.push('<b>' + jauh + '</b> dari ' + a.length + ' perusahaan yang sudah dikunjungi belum pernah belanja.');
+    if (tl) o.push('<b>' + tl + '</b> perusahaan belum punya tanggal tindak lanjut dan belum belanja.');
+    var h = terbanyak(a.filter(function (p) { return p.kj.length; }), function (p) { return p.kj[0].hasil || 'Tanpa hasil'; }); if (h) o.push('Hasil kunjungan terakhir paling sering: <b>' + esc(h[0]) + '</b> (' + h[1] + ').');
+  }
+  var kira = a.filter(function (p) { return p.pos && !p.tepat; }).length; if (kira) o.push(kira + ' lokasi masih perkiraan, jadi zonanya bisa berubah setelah pin dibetulkan.');
+  return o;
+}
+function urutJarak(a) { return a.slice().sort(function (x, y) { return (x.jarak === null ? 1e9 : x.jarak) - (y.jarak === null ? 1e9 : y.jarak); }); }
+function panelDaftar(a) {
+  if (!a.length) return '<p class="kosong">Tidak ada yang cocok dengan saringan ini.</p>';
+  var u = urutJarak(a), n = Math.min(u.length, S.batas), z = null;
+  return '<div class="baris antara" style="margin-bottom:6px"><span class="kecil redup">Urut dari yang terdekat</span><button class="btn mini" data-a="unduh">Unduh Excel (CSV)</button></div>' + u.slice(0, n).map(function (p) {
+    var j = terjadwal(p), ket = S.tahap === 'pasca' ? (p.kj.length ? tgl(p.kj[0].tgl) + ': ' + p.kj[0].hasil + (p.lanjut ? '. Tindak lanjut ' + tgl(p.lanjut) : '') : 'Tanggal kunjungan tidak tercatat') : j ? 'Terjadwal ' + tgl(j.tgl, true) : prioritas(p)[1], kepala = p.zona !== z ? '<h3 class="kepalaZ"><i class="kotakZ" style="background:' + (ZW[p.zona] || '#fff') + '"></i>' + zonaNama(z = p.zona) + '</h3>' : '';
+    return kepala + '<button class="barisPT" data-a="fokus" data-k="' + esc(p.k) + '">' + lencana(p.kat) + '<span><b>' + esc(p.nama) + '</b><small>' + p.kode + '. ' + esc(ket) + '</small></span><span class="kananPT angka">' + jarakTeks(p) + '<br>' + titik(p) + '</span></button>';
+  }).join('') + (u.length > n ? '<button class="btn" data-a="lagiPeta" style="margin-top:10px">Tampilkan lagi</button>' : '');
+}
+aksi.lagiPeta = function () { S.batas += 100; gambarPanel(); };
+aksi.panel = function (e) { S.panel = e.dataset.t; gambarPanel(); };
+aksi.tahap = function (e) { S.tahap = e.dataset.t; S.ukur = 'jumlah'; $$('[data-a=tahap]').forEach(function (b) { b.setAttribute('aria-pressed', b === e); }); isiPeta(true); };
+aksi.pilihKat = function (e) { S.kat = S.kat === e.dataset.k ? '' : e.dataset.k; isiPeta(true); };
+aksi.pilihZona = function (e) { var z = +e.dataset.z; S.zona = S.zona === z ? '' : z; isiPeta(true); };
+aksi.sel = function (e) { var z = +e.dataset.z, k = e.dataset.k, sama = S.zona === z && S.kat === k; S.zona = sama ? '' : z; S.kat = sama ? '' : k; isiPeta(true); };
+aksi.bersih = function () { bersihkan(); $('#cariPeta').value = ''; $$('[data-a=tahap]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.t === 'semua'); }); isiPeta(true); };
+aksi.fokus = function (e) {
+  var p = PK[e.dataset.k], m = pinK[p.k]; if (!m) return aksi.detail(e);
+  if (innerWidth <= 820) $('#peta').scrollIntoView({ block: 'center' });
+  gugus.zoomToShowLayer(m, function () { m.openPopup(); });
+};
+aksi.unduh = function () {
+  function sel(v) { v = String(v == null ? '' : v).replace(/\s+/g, ' '); if (/^[=+\-@]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; }
+  var b = [['Kode', 'Nama', 'Jenis', 'Zona radius', 'Jarak km', 'Lokasi', 'Kondisi', 'Kunjungan terakhir', 'PIC', 'Hasil', 'Tindak lanjut', 'Jadwal berikutnya', 'Telepon', 'Alamat']].concat(urutJarak(saringPeta()).map(function (p) {
+    var x = p.kj[0] || {}, j = terjadwal(p);
+    return [p.kode, p.nama, p.kat, zonaNama(p.zona), p.jarak === null ? '' : p.jarak.toFixed(1).replace('.', ','), p.pos ? (p.tepat ? 'Ditemukan' : 'Perkiraan') : 'Belum ada', KONDISI[p.kondisi].n, p.akhirK, (x.pic || []).join(', '), x.hasil, p.lanjut, j ? j.tgl : '', p.telp, p.alamat];
+  }));
+  var u = URL.createObjectURL(new Blob(['\ufeff' + b.map(function (r) { return r.map(sel).join(';'); }).join('\r\n')], { type: 'text/csv;charset=utf-8' })), l = document.createElement('a');
+  l.href = u; l.download = 'MACO ' + (S.tahap === 'semua' ? 'perusahaan' : S.tahap + ' kunjungan') + ' ' + D.hariIni + '.csv'; document.body.appendChild(l); l.click(); l.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 2000);
+  kabar(b.length - 1 + ' perusahaan diunduh.');
+};
+aksi.kePeta = function (e) { bersihkan(); if (e.dataset.k === 'lama') S.lama = true; else S.kondisi[e.dataset.k] = 1; ke('peta'); };
+aksi.saring = function (e) { var k = e.dataset.k; S.kondisi[k] = !S.kondisi[k]; isiPeta(); };
+aksi.saringLama = function () { S.lama = !S.lama; isiPeta(true); };
+aksi.lihatPeta = function (e) { var p = PK[e.dataset.k]; tutup(); bersihkan(); ke('peta'); if (peta && pinK[p.k]) gugus.zoomToShowLayer(pinK[p.k], function () { pinK[p.k].openPopup(); }); };
+aksi.geserToko = function () {
+  peta.closePopup(); peta.setView(D.atur.toko, 17, { animate: false });
+  penggeser(D.atur.toko, 'Titik toko', 'Semua jarak dan zona dihitung ulang dari titik ini.', 'Simpan titik toko', function (l) { return kirim('pengaturanSimpan', Object.assign({}, D.atur, { toko: [l.lat, l.lng].map(function (x) { return +x.toFixed(6); }) })); });
+};
+function penggeser(awal, nama, ket, tombol, simpan) {
+  var m = L.marker(awal, { draggable: true, zIndexOffset: 3000, icon: L.divIcon({ className: '', iconSize: [30, 30], html: '<div class="pin" style="width:30px;height:30px;background:var(--biru)"></div>' }) }).addTo(peta), c = L.control({ position: 'bottomleft' });
+  peta.on('click', function (ev) { m.setLatLng(ev.latlng); });
+  c.onAdd = function () {
+    var d = L.DomUtil.create('div', 'kartu'); d.style.maxWidth = '290px'; d.innerHTML = '<b>' + esc(nama) + '</b><p class="kecil redup">' + esc(ket) + '</p><p class="kecil">Geser pin biru atau ketuk titik yang benar di peta.</p><div class="baris" style="margin-top:8px"><button class="btn mini utama">' + tombol + '</button><button class="btn mini">Batal</button></div>'; L.DomEvent.disableClickPropagation(d);
+    var b = $$('button', d); b[0].onclick = function () { b[0].disabled = true; simpan(m.getLatLng()).catch(function (x) { b[0].disabled = false; kabar(x.message, 1); }); }; b[1].onclick = function () { tampil(); }; return d;
+  };
+  c.addTo(peta);
+}
 aksi.aturPin = function (e) {
   var p = PK[e.dataset.k]; tutup(); if (hal !== 'peta') ke('peta'); if (!peta) return; peta.closePopup();
   if (pinK[p.k]) gugus.removeLayer(pinK[p.k]);
-  var awal = p.pos || peta.getCenter(); peta.setView(awal, 17);
-  var m = L.marker(awal, { draggable: true, icon: L.divIcon({ className: '', iconSize: [30, 30], html: '<div class="pin" style="width:30px;height:30px;background:var(--biru)"></div>' }) }).addTo(peta);
-  peta.on('click', function (ev) { m.setLatLng(ev.latlng); });
-  var c = L.control({ position: 'bottomleft' });
-  c.onAdd = function () { var d = L.DomUtil.create('div', 'kartu'); d.style.maxWidth = '290px'; d.innerHTML = '<b>' + esc(p.nama) + '</b><p class="kecil redup">' + esc(p.alamat) + '</p><p class="kecil">Geser pin biru atau ketuk titik yang benar di peta.</p><div class="baris" style="margin-top:8px"><button class="btn mini utama">Simpan pin</button><button class="btn mini">Batal</button></div>'; L.DomEvent.disableClickPropagation(d);
-    var b = $$('button', d); b[0].onclick = function () { b[0].disabled = true; var l = m.getLatLng(); kirim('lokasiSimpan', { k: p.k, lat: l.lat, lng: l.lng, sumber: 'Manual' }).catch(function (x) { b[0].disabled = false; kabar(x.message, 1); }); }; b[1].onclick = function () { tampil(); }; return d; };
-  c.addTo(peta);
+  var awal = p.pos || peta.getCenter(); peta.setView(awal, 17, { animate: false });
+  penggeser(awal, p.nama, p.alamat, 'Simpan pin', function (l) { return kirim('lokasiSimpan', { k: p.k, lat: l.lat, lng: l.lng, sumber: 'Manual' }); });
 };
+
+/* --- Ringkasan sebelum dan sesudah kunjungan, tampil di detail perusahaan --- */
+function praKunjungan(p) {
+  var x = p.kj.filter(function (y) { return !y.tutup; })[0], j = terjadwal(p), b = [['Jarak dari toko', jarakTeks(p) + (p.jarak === null ? '' : ', zona ' + zonaNama(p.zona))], ['Alasan dikunjungi', prioritas(p)[1]], ['Jadwal', j ? tgl(j.tgl, true) : 'Belum dijadwalkan']];
+  if (x && x.kontak) b.push(['Kontak terakhir', x.kontak + (x.hp ? ', ' + x.hp : '')]);
+  if (x && x.butuh) b.push(['Kebutuhan terakhir', x.butuh]);
+  var dekat = p.pos ? P.filter(function (q) { return q !== p && q.pos && q.kondisi === 'baru'; }).map(function (q) { return [q, jarak(p.pos, q.pos)]; }).filter(function (q) { return q[1] <= 2; }).sort(function (m, n) { return m[1] - n[1]; }).slice(0, 3) : [];
+  return '<section class="tahapan"><h2>Pra kunjungan</h2><dl>' + b.map(function (y) { return '<dt>' + y[0] + '</dt><dd>' + esc(y[1]) + '</dd>'; }).join('') + (dekat.length ? '<dt>Bisa sekalian</dt><dd>' + dekat.map(function (q) { return '<span class="sekalian">' + lencana(q[0].kat) + namaPT(q[0]) + '<span class="kecil redup">' + km(q[1]) + '</span></span>'; }).join('') + '<a class="btn mini" style="margin-top:6px" target="_blank" rel="noopener" href="' + esc(linkRute([p].concat(dekat.map(function (q) { return q[0]; })))) + '">Buka rute semuanya</a></dd>' : '') + '</dl></section>';
+}
+function pascaKunjungan(p) {
+  var x = p.kj[0]; if (!x) return '';
+  var beli = p.jl.filter(function (j) { return j.tgl >= x.tgl; }).length;
+  function c(ok, ya, tidak) { return '<li class="' + (ok ? 'ok' : '') + '">' + (ok ? ya : tidak) + '</li>'; }
+  return '<section class="tahapan"><h2>Pasca kunjungan</h2><p class="kecil redup">Kunjungan terakhir ' + tgl(x.tgl) + ' oleh ' + esc(x.pic.join(', ')) + '</p><ul class="cek">' + c(x.hasil, 'Hasil: ' + esc(x.hasil), 'Hasil belum diisi') + (x.tutup ? '' : c(x.foto, 'Foto bukti ada', 'Foto bukti tidak ada') + c(x.kontak || x.hp, 'Kontak didapat', 'Kontak belum didapat') + c(x.butuh, 'Kebutuhan dicatat', 'Kebutuhan belum dicatat')) + c(x.lanjut, 'Tindak lanjut ' + tgl(x.lanjut) + ' (' + lalu(x.lanjut) + ')', 'Tanggal tindak lanjut belum ada') + c(beli, 'Belanja ' + beli + ' kali sejak kunjungan ini', 'Belum belanja sejak kunjungan ini') + '</ul></section>';
+}
 /* Cari titik lebih tepat lewat Nominatim (OpenStreetMap). Aturan mereka: maksimal 1 permintaan per detik. */
 var berhenti = false;
 aksi.rapikan = function () {
@@ -518,27 +708,29 @@ aksi.simpanJadwal = function (e) {
 /* --- Perusahaan --- */
 HAL.perusahaan = function () {
   return judul('Perusahaan', '<span id="nPT"></span>', '<button class="btn" data-a="formPT">Tambah perusahaan</button>') +
-    '<div class="baris" style="flex-wrap:nowrap"><input id="cariPT" type="search" placeholder="Cari nama atau alamat" aria-label="Cari perusahaan" value="' + esc(S.cari) + '"><select id="katPT" aria-label="Kategori">' + opsi([['', 'Semua kategori']].concat(D.kategori), S.kat) + '</select></div>' +
-    '<div class="saring">' + Object.keys(KONDISI).map(function (k) { return '<button class="cip' + (S.kondisi[k] ? ' mati' : '') + '" data-a="saringPT" data-k="' + k + '" aria-pressed="' + !S.kondisi[k] + '"><i class="titik" style="background:' + KONDISI[k].w + '"></i>' + KONDISI[k].n + '</button>'; }).join('') + '</div><section class="kartu" id="tabelPT"></section>';
+    '<div class="baris" style="flex-wrap:nowrap"><input id="cariPT" type="search" placeholder="Cari nama, alamat, atau kode" aria-label="Cari perusahaan" value="' + esc(S.cari) + '"><select id="katPT" aria-label="Kategori">' + opsi([['', 'Semua kategori']].concat(D.kategori), S.kat) + '</select></div>' +
+    '<div class="saring">' + Object.keys(KONDISI).map(function (k) { return '<button class="cip' + (S.kondisi[k] ? ' pilih' : '') + '" data-a="saringPT" data-k="' + k + '" aria-pressed="' + !!S.kondisi[k] + '"><i class="titik" style="background:' + KONDISI[k].w + '"></i>' + KONDISI[k].n + '</button>'; }).join('') + '</div><section class="kartu" id="tabelPT"></section>';
 };
 HAL.perusahaan.siap = function () {
   S.lama = false; var a = saringP(); $('#nPT').textContent = a.length + ' dari ' + P.length + ' perusahaan';
-  $('#tabelPT').innerHTML = a.length ? '<ul class="daftar">' + a.slice(0, S.batas).map(function (p) { return '<li><div>' + namaPT(p) + '<span class="kecil redup">' + esc(p.kat) + '. ' + esc(p.alamat) + '</span></div>' + label(p) + '</li>'; }).join('') + '</ul>' + (a.length > S.batas ? '<button class="btn" data-a="lagi">Tampilkan lagi</button>' : '') : '<p class="kosong">Tidak ada yang cocok. Ubah kata pencarian atau aktifkan lagi kondisi yang dimatikan.</p>';
+  $('#tabelPT').innerHTML = a.length ? '<ul class="daftar">' + a.slice(0, S.batas).map(function (p) { return '<li>' + lencana(p.kat) + '<div style="flex:1">' + namaPT(p) + '<span class="kecil redup">' + p.kode + ', ' + jarakTeks(p) + '. ' + esc(p.alamat) + '</span></div>' + label(p) + '</li>'; }).join('') + '</ul>' + (a.length > S.batas ? '<button class="btn" data-a="lagi">Tampilkan lagi</button>' : '') : '<p class="kosong">Tidak ada yang cocok. Ubah kata pencarian, kategori, atau kondisi yang dipilih.</p>';
 };
-aksi.saringPT = function (e) { var k = e.dataset.k; S.kondisi[k] = !S.kondisi[k]; e.classList.toggle('mati'); e.setAttribute('aria-pressed', !S.kondisi[k]); HAL.perusahaan.siap(); };
+aksi.saringPT = function (e) { var k = e.dataset.k; S.kondisi[k] = !S.kondisi[k]; e.classList.toggle('pilih'); e.setAttribute('aria-pressed', !!S.kondisi[k]); HAL.perusahaan.siap(); };
 aksi.lagi = function () { S.batas += 100; HAL.perusahaan.siap(); };
 aksi.detail = function (e) {
   var p = PK[e.dataset.k], wa = linkWA(p.telp);
-  dialog(esc(p.nama), '<div class="tumpuk"><div class="baris">' + label(p) + '<span class="redup">' + esc(p.kat) + '</span></div>' + (p.lama ? '<p class="info">Terakhir dikunjungi ' + lalu(p.akhirK) + '. Sudah waktunya dijadwalkan lagi.</p>' : '') +
-    '<div class="fakta"><div><span class="kecil redup">Total belanja</span><b>' + rpS(p.total) + '</b></div><div><span class="kecil redup">Frekuensi</span><b>' + (p.jeda ? 'tiap ' + p.jeda + ' hari' : p.jl.length + ' transaksi') + '</b></div><div><span class="kecil redup">Kunjungan</span><b>' + (p.kj.length || (p.sudah ? 'Pernah' : '0')) + '</b></div></div>' +
+  dialog(esc(p.nama), '<div class="tumpuk"><div class="baris">' + lencana(p.kat) + '<b>' + p.kode + '</b><span class="redup">' + esc(p.kat) + '</span>' + label(p) + '</div>' + (p.lama ? '<p class="info">Terakhir dikunjungi ' + lalu(p.akhirK) + '. Sudah waktunya dijadwalkan lagi.</p>' : '') +
+    '<div class="fakta"><div><span class="kecil redup">' + (admin() ? 'Total belanja' : 'Total dariku') + '</span><b>' + rpS(p.total) + '</b></div><div><span class="kecil redup">Frekuensi</span><b>' + (p.jeda ? 'tiap ' + p.jeda + ' hari' : p.jl.length + ' transaksi') + '</b></div><div><span class="kecil redup">Kunjungan</span><b>' + (p.kj.length || (p.sudah ? 'Pernah' : '0')) + '</b></div></div>' +
     '<p>' + esc(p.alamat || 'Alamat belum diisi') + '<br>' + (p.telp ? (wa ? '<a target="_blank" rel="noopener" href="' + wa + '">' + esc(p.telp) + ' (WhatsApp)</a>' : '<a target="_top" href="tel:' + esc(p.telp.replace(/[^\d+]/g, '')) + '">' + esc(p.telp) + '</a>') : '<span class="redup">Nomor kontak belum ada</span>') + '</p>' +
     '<div class="baris"><button class="btn utama" data-a="kunjungan" data-k="' + esc(p.k) + '">Catat kunjungan</button><button class="btn" data-a="jual" data-k="' + esc(p.k) + '">Catat penjualan</button><a class="btn" target="_blank" rel="noopener" href="' + esc(linkRute([p])) + '">Rute</a><button class="btn" data-a="' + (p.pos ? 'lihatPeta' : 'aturPin') + '" data-k="' + esc(p.k) + '">' + (p.pos ? 'Lihat di peta' : 'Atur pin') + '</button>' + (admin() ? '<button class="btn" data-a="formPT" data-k="' + esc(p.k) + '">Ubah</button>' : '') + '</div>' +
+    '<div class="duaTahap">' + praKunjungan(p) + pascaKunjungan(p) + '</div>' +
     '<div><h2>Riwayat kunjungan</h2>' + daftarK(p.kj, 1) + '</div><div><h2>Riwayat belanja</h2>' + daftarJ(p.jl, 1) + '</div></div>');
 };
+function tombolUbah(x, a) { return !x.lama && (admin() || x.oleh === D.saya.u) ? '<button class="btn mini" data-a="' + a + '" data-id="' + esc(x.id) + '">Ubah</button>' : ''; }
 function tombolHapus(x, a) { return !x.lama && (admin() || x.oleh === D.saya.u) ? '<button class="btn mini merah" data-a="' + a + '" data-id="' + esc(x.id) + '">Hapus</button>' : ''; }
 function namaCatatan(x) { return PK[x.k] ? namaPT(PK[x.k]) : '<b>' + esc(x.nama || 'Tanpa nama perusahaan') + '</b>'; }
 function daftarK(a, polos) {
-  return a.length ? '<ul class="daftar">' + a.map(function (x) { return '<li><div>' + (polos ? '' : namaCatatan(x)) + '<div class="kecil"><b>' + tgl(x.tgl) + '</b> oleh ' + esc(x.pic.join(', ')) + '. ' + esc(x.hasil) + '</div>' + (x.kontak || x.hp ? '<div class="kecil">Kontak: ' + esc([x.kontak, x.hp].filter(Boolean).join(', ')) + '</div>' : '') + (x.butuh ? '<div class="kecil redup">' + esc(x.butuh) + '</div>' : '') + (x.alasan ? '<div class="kecil"><b>Tanpa foto:</b> ' + esc(x.alasan) + '</div>' : '') + '</div><div class="baris" style="flex-wrap:nowrap">' + (x.foto ? '<button class="btn mini" data-a="foto" data-id="' + esc(x.foto) + '">Foto</button>' : '') + (x.lat ? '<a class="btn mini" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' + x.lat + ',' + x.lng + '">Lokasi</a>' : '') + tombolHapus(x, 'hapusK') + '</div></li>'; }).join('') + '</ul>' : '<p class="kosong">Belum ada kunjungan tercatat.</p>';
+  return a.length ? '<ul class="daftar">' + a.map(function (x) { return '<li class="catatan"><div>' + (polos ? '' : namaCatatan(x)) + '<div class="kecil"><b>' + tgl(x.tgl) + '</b> oleh ' + esc(x.pic.join(', ')) + '. ' + esc(x.hasil) + '</div>' + (x.kontak || x.hp ? '<div class="kecil">Kontak: ' + esc([x.kontak, x.hp].filter(Boolean).join(', ')) + '</div>' : '') + (x.butuh ? '<div class="kecil redup">' + esc(x.butuh) + '</div>' : '') + (x.tutup ? '<div class="kecil redup">Detail hanya terlihat oleh PIC tersebut dan Admin</div>' : '') + (x.alasan ? '<div class="kecil"><b>Tanpa foto:</b> ' + esc(x.alasan) + '</div>' : '') + '</div><div class="baris tombol">' + (x.foto ? '<button class="btn mini" data-a="foto" data-id="' + esc(x.foto) + '">Foto</button>' : '') + (x.lat ? '<a class="btn mini" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' + x.lat + ',' + x.lng + '">Lokasi</a>' : '') + tombolUbah(x, 'kunjungan') + tombolHapus(x, 'hapusK') + '</div></li>'; }).join('') + '</ul>' : '<p class="kosong">Belum ada kunjungan tercatat.</p>';
 }
 function labelKasir(x) {
   if (x.lama) return '';
@@ -546,10 +738,12 @@ function labelKasir(x) {
   return '<div class="label" style="font-size:13px;white-space:normal"><i class="titik" style="background:' + s[0] + '"></i>' + s[1] + '</div>';
 }
 function daftarJ(a, polos) {
-  return a.length ? '<ul class="daftar">' + a.map(function (x) { return '<li><div>' + (polos ? '' : namaCatatan(x)) + '<div class="kecil redup">' + [tgl(x.tgl), x.struk, x.pic.join(', '), x.catatan].filter(Boolean).map(esc).join(', ') + '</div>' + labelKasir(x) + '</div><div class="baris" style="flex-wrap:nowrap"><b class="angka">' + rp(x.nilai) + '</b>' + tombolHapus(x, 'hapusJ') + '</div></li>'; }).join('') + '</ul>' : '<p class="kosong">Belum ada penjualan tercatat.</p>';
+  var tutupN = a.filter(function (x) { return x.tutup; }).length; a = a.filter(function (x) { return !x.tutup; });
+  if (tutupN && !a.length) return '<p class="kosong">' + tutupN + ' transaksi milik PIC lain. Nilainya hanya terlihat oleh PIC tersebut dan Admin.</p>';
+  return a.length ? '<ul class="daftar">' + a.map(function (x) { return '<li class="catatan"><div>' + (polos ? '' : namaCatatan(x)) + '<div class="kecil redup">' + [tgl(x.tgl), x.struk, x.pic.join(', '), x.catatan].filter(Boolean).map(esc).join(', ') + '</div>' + labelKasir(x) + '</div><div class="baris tombol"><b class="angka">' + rp(x.nilai) + '</b>' + tombolUbah(x, 'jual') + tombolHapus(x, 'hapusJ') + '</div></li>'; }).join('') + '</ul>' : '<p class="kosong">Belum ada penjualan tercatat.</p>';
 }
 function yakin(teks, tombol, f) { dialog('Konfirmasi', '<div class="tumpuk"><p>' + teks + '</p><div class="baris"><button class="btn utama" id="ya">' + tombol + '</button><button class="btn" data-a="tutup">Batal</button></div></div>'); $('#ya').onclick = function () { var b = this; b.disabled = true; f().then(tutup).catch(function (x) { b.disabled = false; kabar(x.message, 1); }); }; }
-aksi.hapusK = function (e) { var id = e.dataset.id; yakin('Hapus catatan kunjungan ini? Status SUDAH di tab kategori dan jadwal tidak ikut berubah.', 'Hapus kunjungan', function () { return kirim('kunjunganHapus', { id: id }); }); };
+aksi.hapusK = function (e) { var id = e.dataset.id; yakin('Hapus catatan kunjungan ini? Status perusahaan dan jadwalnya ikut disesuaikan.', 'Hapus kunjungan', function () { return kirim('kunjunganHapus', { id: id }); }); };
 aksi.hapusJ = function (e) { var id = e.dataset.id; yakin('Hapus catatan penjualan ini?', 'Hapus penjualan', function () { return kirim('penjualanHapus', { id: id }); }); };
 aksi.foto = function (e) { e.disabled = true; panggil('api', token, 'foto', { id: e.dataset.id }).then(function (src) { var i = new Image(); i.src = src; i.alt = 'Bukti kunjungan'; i.style.maxWidth = '100%'; dialog('Bukti kunjungan', ''); $('#dlg .badan').appendChild(i); }).catch(function (x) { e.disabled = false; kabar(x.message, 1); }); };
 
@@ -559,8 +753,8 @@ function dalam(x) { return S.periode === 'semua' || (S.periode === 'bulan' ? x.t
 function peringkat(a, kunci) { var o = {}; a.forEach(function (x) { kunci(x).forEach(function (r) { o[r[0]] = (o[r[0]] || 0) + r[1]; }); }); return Object.keys(o).map(function (k) { return [k, o[k]]; }).sort(function (x, y) { return y[1] - x[1]; }).slice(0, 8); }
 function batang(r) { return r.length ? '<table><tbody>' + r.map(function (x) { return '<tr><td>' + esc(x[0]) + '<div class="jalur" style="margin-top:5px"><i style="width:' + x[1] / r[0][1] * 100 + '%"></i></div></td><td class="kanan angka">' + rpS(x[1]) + '</td></tr>'; }).join('') + '</tbody></table>' : '<p class="kosong">Belum ada data di periode ini.</p>'; }
 HAL.penjualan = function () {
-  var a = D.penjualan.filter(dalam), t = jumlah(a, function (x) { return x.nilai; });
-  return judul('Penjualan outsale', rp(t) + ' dari ' + a.length + ' transaksi', '<div class="baris">' + pilihPeriode() + (admin() ? '<button class="btn" data-a="kasir">Cocokkan dengan kasir</button>' : '') + '<button class="btn utama" data-a="jual">Catat penjualan</button></div>') +
+  var a = D.penjualan.filter(function (x) { return !x.tutup && dalam(x); }), t = jumlah(a, function (x) { return x.nilai; });
+  return judul(admin() ? 'Penjualan outsale' : 'Penjualanku', rp(t) + ' dari ' + a.length + ' transaksi', '<div class="baris">' + pilihPeriode() + (admin() ? '<button class="btn" data-a="kasir">Cocokkan dengan kasir</button>' : '') + '<button class="btn utama" data-a="jual">Catat penjualan</button></div>') +
     '<div class="kolom2"><section class="kartu"><h2>Per perusahaan</h2>' + batang(peringkat(a, function (x) { return [[PK[x.k] ? PK[x.k].nama : x.nama || 'Tanpa nama perusahaan', x.nilai]]; })) + '</section><section class="kartu"><h2>Per kategori</h2>' + batang(peringkat(a, function (x) { return [[PK[x.k] ? PK[x.k].kat : 'Belum tertaut', x.nilai]]; })) + '</section></div>' +
     '<section class="kartu"><h2>Transaksi</h2>' + daftarJ(a.slice(0, 200)) + '</section>';
 };
@@ -595,13 +789,14 @@ aksi.kasir = function () {
 };
 HAL.performa = function () {
   var o = {}, K = D.kunjungan.filter(dalam), J = D.penjualan.filter(dalam);
+  if (!admin()) { K = K.filter(function (x) { return x.pic.indexOf(D.saya.pic) >= 0; }); J = J.filter(function (x) { return !x.tutup; }); }
   function q(n) { return o[n] = o[n] || { n: n, k: 0, hari: {}, pt: {}, rp: 0, tr: 0, ck: 0 }; }
   D.atur.pic.forEach(q);
   K.forEach(function (x) { x.pic.forEach(function (n) { var r = q(n); r.k++; r.hari[x.tgl] = 1; r.pt[x.k || x.nama] = x.tgl; }); });
   J.forEach(function (x) { x.pic.forEach(function (n) { var r = q(n); r.tr++; r.rp += x.nilai / x.pic.length; if (x.kasir === 'COCOK') r.ck += x.nilai / x.pic.length; }); });
-  var a = Object.keys(o).map(function (n) { var r = o[n], pt = Object.keys(r.pt); r.uh = Object.keys(r.hari).length; r.up = pt.length; r.jadi = pt.filter(function (k) { return PK[k] && PK[k].jl.some(function (j) { return j.tgl >= r.pt[k]; }); }).length; return r; }).sort(function (x, y) { return y.rp - x.rp || y.k - x.k; });
+  var a = Object.keys(o).filter(function (n) { return admin() || n === D.saya.pic; }).map(function (n) { var r = o[n], pt = Object.keys(r.pt); r.uh = Object.keys(r.hari).length; r.up = pt.length; r.jadi = pt.filter(function (k) { return PK[k] && PK[k].jl.some(function (j) { return j.tgl >= r.pt[k]; }); }).length; return r; }).sort(function (x, y) { return y.rp - x.rp || y.k - x.k; });
   var tanpa = jumlah(J.filter(function (x) { return !x.pic.length; }), function (x) { return x.nilai; });
-  return judul('Performa PIC', K.length + ' kunjungan tercatat', pilihPeriode()) + '<section class="kartu geser"><table><thead><tr><th>PIC</th><th class="kanan">Hari berangkat</th><th class="kanan">Kunjungan</th><th class="kanan">Perusahaan</th><th class="kanan">Jadi belanja</th><th class="kanan">Penjualan</th><th class="kanan">Cocok kasir</th><th class="kanan">Rata-rata per kunjungan</th></tr></thead><tbody>' +
+  return judul(admin() ? 'Performa PIC' : 'Performaku', K.length + ' kunjungan tercatat', pilihPeriode()) + '<section class="kartu geser"><table><thead><tr><th>PIC</th><th class="kanan">Hari berangkat</th><th class="kanan">Kunjungan</th><th class="kanan">Perusahaan</th><th class="kanan">Jadi belanja</th><th class="kanan">Penjualan</th><th class="kanan">Cocok kasir</th><th class="kanan">Rata-rata per kunjungan</th></tr></thead><tbody>' +
     a.map(function (r) { return '<tr><td><button class="tautan" data-a="riwayatPIC" data-n="' + esc(r.n) + '">' + esc(r.n) + '</button></td><td class="kanan angka">' + r.uh + '</td><td class="kanan angka">' + r.k + '</td><td class="kanan angka">' + r.up + '</td><td class="kanan angka">' + r.jadi + (r.up ? ' (' + Math.round(r.jadi / r.up * 100) + '%)' : '') + '</td><td class="kanan angka"><b>' + rpS(r.rp) + '</b></td><td class="kanan angka">' + rpS(r.ck) + '</td><td class="kanan angka">' + (r.k ? rpS(r.rp / r.k) : '–') + '</td></tr>'; }).join('') + '</tbody></table></section>' +
     '<p class="kecil redup">Kunjungan berdua dihitung untuk kedua PIC, sedangkan nilai penjualannya dibagi rata. "Jadi belanja" adalah perusahaan yang belanja setelah dikunjungi PIC tersebut. "Cocok kasir" adalah penjualan yang nilainya sama dengan data kasir.' + (tanpa ? ' Penjualan ' + rp(tanpa) + ' belum punya PIC sehingga tidak masuk tabel.' : '') + '</p>';
 };
@@ -613,11 +808,11 @@ HAL.pengaturan = function () {
   var a = D.atur, lepas = {};
   D.kunjungan.concat(D.penjualan).forEach(function (x) { if (!x.k && x.nama) lepas[x.nama] = (lepas[x.nama] || 0) + 1; });
   var L = Object.keys(lepas), hr = {}; a.jadwal_hari.forEach(function (h) { hr[h.hari] = h.kategori; });
-  return judul('Pengaturan') +
+  return judul('Pengaturan', '', '<button class="btn" data-a="riwayat">Riwayat perubahan</button>') +
     '<section class="kartu"><div class="baris antara"><h2>Akun (' + D.akun.length + ' dari 10)</h2><button class="btn mini" data-a="formAkun"' + (D.akun.length >= 10 ? ' disabled' : '') + '>Tambah akun</button></div><ul class="daftar">' + D.akun.map(function (x) { return '<li><div><b>' + esc(x.nama) + '</b><br><span class="kecil redup">' + esc(x.u) + ', ' + (x.peran === 'ADMIN' ? 'Admin' : 'PIC ' + esc(x.pic)) + (x.aktif ? '' : ', nonaktif') + '</span></div><button class="btn mini" data-a="formAkun" data-u="' + esc(x.u) + '">Ubah</button></li>'; }).join('') + '</ul></section>' +
     (L.length ? '<section class="kartu"><h2>Catatan lama yang belum tertaut (' + L.length + ')</h2><p class="redup">Nama di Google Form atau rekap lama ini tidak sama persis dengan daftar perusahaan. Tautkan agar masuk ke riwayat dan warna petanya benar.</p><ul class="daftar">' + L.map(function (n) { return '<li><div>' + esc(n) + '</div><button class="btn mini" data-a="taut" data-n="' + esc(n) + '">Tautkan</button></li>'; }).join('') + '</ul></section>' : '') +
     '<section class="kartu tumpuk"><div class="baris antara"><h2>Cadangan data</h2><button class="btn mini" data-a="cadangkan">Cadangkan sekarang</button></div><p class="redup">' + (D.cadangan ? 'Terakhir: ' + tgl(D.cadangan.waktu.slice(0, 10)) + ' pukul ' + esc(D.cadangan.waktu.slice(11)) + (D.cadangan.email ? ', dikirim ke ' + esc(D.cadangan.email) : ', hanya di Google Drive') : 'Belum pernah dibuat') + '. Dibuat otomatis setiap Minggu malam.</p>' + (a.email_cadangan ? '' : '<p class="info">Email cadangan belum diisi. Kalau akun Google utama hilang, cadangan di Drive ikut hilang. Isi email lain di bawah.</p>') + '</section>' +
-    '<form class="kartu tumpuk" id="fAtur"><h2>Aturan warna dan jadwal</h2><div class="dua"><label class="isian">Rutin: belanja maksimal (hari)<input type="number" name="batas_rutin" min="1" value="' + a.batas_rutin + '"></label><label class="isian">Berhenti: tidak belanja lebih dari (hari)<input type="number" name="batas_berhenti" min="2" value="' + a.batas_berhenti + '"></label><label class="isian">Lama tidak dikunjungi (hari)<input type="number" name="batas_kunjungan" min="1" value="' + a.batas_kunjungan + '"></label><label class="isian">Perusahaan per hari outsale<input type="number" name="kuota" min="1" max="30" value="' + a.kuota + '"></label></div>' +
+    '<form class="kartu tumpuk" id="fAtur"><h2>Aturan warna dan jadwal</h2><div class="dua"><label class="isian">Rutin: belanja maksimal (hari)<input type="number" name="batas_rutin" min="1" value="' + a.batas_rutin + '"></label><label class="isian">Berhenti: tidak belanja lebih dari (hari)<input type="number" name="batas_berhenti" min="2" value="' + a.batas_berhenti + '"></label><label class="isian">Lama tidak dikunjungi (hari)<input type="number" name="batas_kunjungan" min="1" value="' + a.batas_kunjungan + '"></label><label class="isian">Lebar zona radius di peta (km)<input type="number" name="radius_km" min="1" max="50" step="any" value="' + a.radius_km + '"></label><label class="isian">Perusahaan per hari outsale<input type="number" name="kuota" min="1" max="30" value="' + a.kuota + '"></label></div>' +
     '<div><b>Hari outsale dan kategorinya</b>' + [1, 2, 3, 4, 5, 6, 7].map(function (h) { var on = !!hr[h]; return '<div class="hari" data-h="' + h + '" style="border-top:1px solid var(--garis);padding:9px 0"><label class="baris"><input type="checkbox" class="aktifHari"' + (on ? ' checked' : '') + '><b>' + HARI[h] + '</b></label><div class="baris kat" style="padding:8px 0 0 28px;gap:7px 16px"' + (on ? '' : ' hidden') + '>' + D.kategori.map(function (k) { return '<label class="baris kecil" style="gap:6px"><input type="checkbox" value="' + esc(k) + '"' + (!on || !hr[h].length || hr[h].indexOf(k) >= 0 ? ' checked' : '') + '>' + esc(k) + '</label>'; }).join('') + '</div></div>'; }).join('') + '</div>' +
     '<label class="isian">Email cadangan, pakai akun selain akun utama<input type="email" name="email_cadangan" value="' + esc(a.email_cadangan || '') + '"></label><label class="isian">Daftar PIC, pisahkan dengan koma<input name="pic" value="' + esc(a.pic.join(', ')) + '"></label><label class="isian">Pilihan hasil kunjungan, pisahkan dengan koma<textarea name="hasil">' + esc(a.hasil.join(', ')) + '</textarea></label><div><button class="btn utama">Simpan pengaturan</button></div></form>';
 };
@@ -661,26 +856,46 @@ function pemilih(el, k, pilih, awal) {
 }
 function pilihPIC() { return '<div><b style="font-size:14px">PIC yang berangkat</b><div class="baris" style="margin-top:6px;gap:8px 18px">' + D.atur.pic.map(function (n) { var s = n === D.saya.pic; return '<label class="baris" style="gap:7px"><input type="checkbox" name="_pic" value="' + esc(n) + '"' + (s ? ' checked' + (admin() ? '' : ' disabled') : '') + '>' + esc(n) + '</label>'; }).join('') + '</div></div>'; }
 function ambilPIC(f) { return $$('input[name=_pic]:checked', f).map(function (c) { return c.value; }); }
+function cariCatatan(a, e) { return e.dataset.id ? a.filter(function (x) { return x.id === e.dataset.id; })[0] : null; }
+/* Isi formulir dengan catatan lama. Perusahaan tidak bisa diganti: hapus lalu catat ulang jika salah. */
+function isiForm(f, x, isi) {
+  $('#pt').innerHTML = '<p><b>' + esc(PK[x.k] ? PK[x.k].nama : x.nama) + '</b></p>'; if ($('#gps')) $('#gps').parentNode.hidden = true;
+  Object.keys(isi).forEach(function (k) {
+    var i = f.elements[k]; if (!i) return;
+    if (i.tagName === 'SELECT' && isi[k] && !$$('option', i).some(function (o) { return o.value === isi[k]; })) i.add(new Option(isi[k], isi[k]));
+    i.value = isi[k] || '';
+  });
+  $$('input[name=_pic]', f).forEach(function (c) { if (!c.disabled) c.checked = x.pic.indexOf(c.value) >= 0; });
+  x.pic.forEach(function (n) { if (!$$('input[name=_pic]', f).some(function (c) { return c.value === n; })) $('input[name=_pic]', f).closest('div').insertAdjacentHTML('beforeend', '<label class="baris" style="gap:7px"><input type="checkbox" name="_pic" value="' + esc(n) + '" checked>' + esc(n) + '</label>'); });
+}
+aksi.riwayat = function (e) {
+  e.disabled = true;
+  panggil('api', token, 'riwayat', {}).then(function (a) { e.disabled = false; dialog('Riwayat perubahan', a.length ? '<ul class="daftar">' + a.map(function (r) { return '<li><div>' + esc(r[2]) + '<div class="kecil redup">' + tgl(r[0].slice(0, 10)) + ' pukul ' + esc(r[0].slice(11, 16)) + ' oleh ' + esc(r[1]) + '</div></div></li>'; }).join('') + '</ul>' : '<p class="kosong">Belum ada perubahan tercatat.</p>'); }).catch(function (x) { e.disabled = false; kabar(x.message, 1); });
+};
 aksi.catat = function () { dialog('Catat', '<div class="tumpuk"><button class="btn" data-a="kunjungan">Kunjungan</button><button class="btn" data-a="jual">Penjualan</button><button class="btn" data-a="formPT">Perusahaan baru</button></div>'); };
 aksi.kunjungan = function (e) {
-  var k = e.dataset.k || '', foto = '', gps = null;
-  dialog('Catat kunjungan', '<form class="tumpuk"><div id="pt"></div>' + pilihPIC() + '<div class="dua"><label class="isian">Tanggal kunjungan<input type="date" name="tgl" required max="' + D.hariIni + '" value="' + D.hariIni + '"></label><label class="isian">Hasil<select name="hasil" required>' + opsi([['', 'Pilih hasil']].concat(D.atur.hasil), '') + '</select></label><label class="isian">Nama kontak<input name="kontak"></label><label class="isian">Nomor HP kontak<input name="hp" inputmode="tel"></label></div><label class="isian">Kebutuhan atau catatan<textarea name="butuh"></textarea></label><label class="isian">Tanggal tindak lanjut, jika ada<input type="date" name="lanjut"></label><label class="isian">Foto bukti (wajib)<input type="file" accept="image/*" id="ft"></label>' + (admin() ? '<label class="isian">Alasan tanpa foto, khusus Admin<input name="alasan" placeholder="Isi hanya jika tidak ada foto"></label>' : '') + '<div class="baris"><button type="button" class="btn mini" id="gps">Pakai lokasi saya</button><span class="kecil redup" id="ketGps">Opsional. Tekan hanya saat berada di perusahaan, karena pin di peta ikut dipindah.</span></div><button class="btn utama">Simpan kunjungan</button></form>');
-  var f = $('#dlg form'); pemilih($('#pt'), k, function (x) { k = x; });
+  var x = cariCatatan(D.kunjungan, e), k = x ? x.k : e.dataset.k || '', foto = '', gps = null;
+  dialog(x ? 'Ubah kunjungan' : 'Catat kunjungan', '<form class="tumpuk"><div id="pt"></div>' + pilihPIC() + '<div class="dua"><label class="isian">Tanggal kunjungan<input type="date" name="tgl" required max="' + D.hariIni + '" value="' + D.hariIni + '"></label><label class="isian">Hasil<select name="hasil" required>' + opsi([['', 'Pilih hasil']].concat(D.atur.hasil), '') + '</select></label><label class="isian">Nama kontak<input name="kontak"></label><label class="isian">Nomor HP kontak<input name="hp" inputmode="tel"></label></div><label class="isian">Kebutuhan atau catatan<textarea name="butuh"></textarea></label><label class="isian">Tanggal tindak lanjut, jika ada<input type="date" name="lanjut"></label><label class="isian">' + (x && x.foto ? 'Ganti foto bukti, kosongkan jika tetap' : 'Foto bukti (wajib)') + '<input type="file" accept="image/*" id="ft"></label>' + (admin() ? '<label class="isian">Alasan tanpa foto, khusus Admin<input name="alasan" placeholder="Isi hanya jika tidak ada foto"></label>' : '') + '<div class="baris"><button type="button" class="btn mini" id="gps">Pakai lokasi saya</button><span class="kecil redup" id="ketGps">Opsional. Tekan hanya saat berada di perusahaan, karena pin di peta ikut dipindah.</span></div><button class="btn utama">Simpan kunjungan</button></form>');
+  var f = $('#dlg form');
+  if (x) isiForm(f, x, { tgl: x.tgl, hasil: x.hasil, kontak: x.kontak, hp: x.hp, butuh: x.butuh, lanjut: x.lanjut, alasan: x.alasan });
+  else pemilih($('#pt'), k, function (v) { k = v; });
   $('#ft').onchange = function () { foto = ''; if (this.files[0]) kecilkan(this.files[0]).then(function (d) { foto = d; }).catch(function () { $('#ft').value = ''; kabar('Foto tidak bisa dibaca. Pilih file JPG atau PNG.', 1); }); };
   $('#gps').onclick = function () { var t = $('#ketGps'); if (!navigator.geolocation) return t.textContent = 'Perangkat ini tidak mendukung lokasi.'; t.textContent = 'Mencari lokasi…'; navigator.geolocation.getCurrentPosition(function (g) { gps = [g.coords.latitude, g.coords.longitude]; t.textContent = 'Lokasi didapat, akurasi sekitar ' + Math.round(g.coords.accuracy) + ' meter.'; }, function () { t.textContent = 'Lokasi tidak diizinkan. Pin bisa diatur dari halaman Peta.'; }, { enableHighAccuracy: true, timeout: 12000 }); };
   f.onsubmit = function (ev) {
-    ev.preventDefault(); var d = nilai(f); d.k = k; d.pic = ambilPIC(f); d.foto = foto; if (gps) { d.lat = gps[0]; d.lng = gps[1]; }
+    ev.preventDefault(); var d = nilai(f); d.k = k; d.pic = ambilPIC(f); d.foto = foto; if (x) d.id = x.id; if (gps) { d.lat = gps[0]; d.lng = gps[1]; }
     if (!k) return kabar('Pilih perusahaan dari daftar.', 1); if (!d.pic.length) return kabar('Pilih minimal satu PIC.', 1); if ($('#ft').files[0] && !foto) return kabar('Foto masih diproses. Coba lagi sebentar.', 1);
-    if (!foto && !(admin() && d.alasan.trim())) return kabar(admin() ? 'Lampirkan foto bukti atau tulis alasan tanpa foto.' : 'Foto bukti wajib dilampirkan.', 1);
+    if (!foto && !(x && x.foto) && !(admin() && d.alasan.trim())) return kabar(admin() ? 'Lampirkan foto bukti atau tulis alasan tanpa foto.' : 'Foto bukti wajib dilampirkan.', 1);
     delete d._pic; proses(f, function () { return kirim('kunjunganSimpan', d).then(tutup); });
   };
 };
 aksi.jual = function (e) {
-  var k = e.dataset.k || '';
-  dialog('Catat penjualan', '<form class="tumpuk"><div id="pt"></div>' + pilihPIC() + '<div class="dua"><label class="isian">Tanggal<input type="date" name="tgl" required max="' + D.hariIni + '" value="' + D.hariIni + '"></label><label class="isian">Nomor struk (wajib)<input name="struk" required minlength="5" placeholder="2P.78.20261223.15"></label></div><label class="isian">Nilai (Rp)<input name="nilai" required inputmode="numeric" placeholder="0"></label><label class="isian">Catatan<input name="catatan"></label><button class="btn utama">Simpan penjualan</button></form>');
-  var f = $('#dlg form'); pemilih($('#pt'), k, function (x) { k = x; });
+  var x = cariCatatan(D.penjualan, e), k = x ? x.k : e.dataset.k || '';
+  dialog(x ? 'Ubah penjualan' : 'Catat penjualan', '<form class="tumpuk"><div id="pt"></div>' + pilihPIC() + '<div class="dua"><label class="isian">Tanggal<input type="date" name="tgl" required max="' + D.hariIni + '" value="' + D.hariIni + '"></label><label class="isian">Nomor struk (wajib)<input name="struk" required minlength="5" placeholder="2P.78.20261223.15"></label></div><label class="isian">Nilai (Rp)<input name="nilai" required inputmode="numeric" placeholder="0"></label><label class="isian">Catatan<input name="catatan"></label><button class="btn utama">Simpan penjualan</button></form>');
+  var f = $('#dlg form');
+  if (x) isiForm(f, x, { tgl: x.tgl, struk: x.struk, nilai: x.nilai.toLocaleString('id-ID'), catatan: x.catatan });
+  else pemilih($('#pt'), k, function (v) { k = v; });
   f.nilai.oninput = function () { var n = this.value.replace(/\D/g, ''); this.value = n ? Number(n).toLocaleString('id-ID') : ''; };
-  f.onsubmit = function (ev) { ev.preventDefault(); var d = nilai(f); d.k = k; d.pic = ambilPIC(f); d.nilai = Number(d.nilai.replace(/\D/g, '')); if (!k) return kabar('Pilih perusahaan dari daftar.', 1); if (!d.pic.length) return kabar('Pilih minimal satu PIC.', 1); delete d._pic; proses(f, function () { return kirim('penjualanSimpan', d).then(tutup); }); };
+  f.onsubmit = function (ev) { ev.preventDefault(); var d = nilai(f); d.k = k; d.pic = ambilPIC(f); if (x) d.id = x.id; d.nilai = Number(d.nilai.replace(/\D/g, '')); if (!k) return kabar('Pilih perusahaan dari daftar.', 1); if (!d.pic.length) return kabar('Pilih minimal satu PIC.', 1); delete d._pic; proses(f, function () { return kirim('penjualanSimpan', d).then(tutup); }); };
 };
 aksi.formPT = function (e) {
   var p = PK[e.dataset.k];
@@ -695,24 +910,24 @@ function kecilkan(file) {
 function dialog(j, isi) { var d = $('#dlg'); d.innerHTML = '<header><h2>' + j + '</h2><button class="tutup" data-a="tutup" aria-label="Tutup">×</button></header><div class="badan">' + isi + '</div>'; if (!d.open) d.showModal(); d.scrollTop = 0; }
 function tutup() { var d = $('#dlg'); if (d.open) d.close(); }
 aksi.tutup = tutup;
-function ke(h) { hal = h; tampil(); window.scrollTo(0, 0); }
+function ke(h) { hal = h; if (peta) { peta.remove(); peta = gugus = null; } tampil(); window.scrollTo(0, 0); }
 aksi.ke = function (e) { tutup(); ke(e.dataset.h); };
 aksi.lain = function () { dialog('Menu', '<div class="tumpuk">' + MENU.filter(function (m) { return m[3] && (m[0] !== 'pengaturan' || admin()); }).map(function (m) { return '<button class="btn" data-a="ke" data-h="' + m[0] + '">' + m[1] + '</button>'; }).join('') + tombolPasang('btn') + '<button class="btn" data-a="segarkan">Muat ulang data</button><button class="btn merah" data-a="keluar">Keluar dari ' + esc(D.saya.u) + '</button></div>'); };
 aksi.segarkan = function () { tutup(); panggil('api', token, 'muat', { segar: true }).then(function (d) { terima(d); kabar('Data terbaru dimuat.'); }).catch(function (x) { kabar(x.message, 1); }); };
 aksi.keluar = function () { var t = token; keluar(); panggil('apiKeluar', t).catch(function () {}); };
 function ikon(d) { return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg>'; }
 function tampil() {
-  if (peta) { peta.remove(); peta = gugus = null; }
+  if (peta) { pandang = hal === 'peta' ? [peta.getCenter(), peta.getZoom()] : null; peta.remove(); peta = gugus = null; } else pandang = null;
   var adaLain = MENU.some(function (m) { return m[3] && m[0] === hal; });
   $('#nav').innerHTML = '<div class="merek"><b>MACO</b><span>Mapping Area Customer Outsale</span></div>' + MENU.filter(function (m) { return m[0] !== 'pengaturan' || admin(); }).map(function (m) { return '<button class="' + (m[3] ? 'penuh' : '') + (hal === m[0] ? ' on' : '') + '" data-a="ke" data-h="' + m[0] + '"' + (hal === m[0] ? ' aria-current="page"' : '') + '>' + ikon(m[2]) + m[1] + '</button>'; }).join('') + '<button id="lain" class="' + (adaLain ? 'on' : '') + '" data-a="lain">' + ikon('M5 12h.01M12 12h.01M19 12h.01') + 'Lainnya</button><div class="akun">' + esc(D.saya.nama) + '' + tombolPasang('') + '<button data-a="segarkan">Muat ulang data</button><button data-a="keluar">Keluar</button></div>';
   $('#isi').innerHTML = '<div class="tumpuk">' + HAL[hal]() + '</div>';
   if (HAL[hal].siap) HAL[hal].siap();
 }
 document.addEventListener('click', function (e) { var b = e.target.closest('[data-a]'); if (b && aksi[b.dataset.a]) aksi[b.dataset.a](b); });
-document.addEventListener('input', function (e) { var i = e.target.id; if (i === 'cariPeta') { S.cari = e.target.value; isiPeta(); } if (i === 'cariPT') { S.cari = e.target.value; S.batas = 60; HAL.perusahaan.siap(); } });
+document.addEventListener('input', function (e) { var i = e.target.id; if (i === 'cariPeta') { S.cari = e.target.value; S.batas = 60; isiPeta(); } if (i === 'cariPT') { S.cari = e.target.value; S.batas = 60; HAL.perusahaan.siap(); } });
 document.addEventListener('change', function (e) {
   var t = e.target;
-  if (t.id === 'katPeta') { S.kat = t.value; isiPeta(true); } if (t.id === 'katPT') { S.kat = t.value; HAL.perusahaan.siap(); }
+  if (t.id === 'ukur') { S.ukur = t.value; gambarPanel(); } if (t.id === 'katPT') { S.kat = t.value; HAL.perusahaan.siap(); }
   if (t.id === 'periode') { S.periode = t.value; tampil(); }
   if (t.dataset.u === 'statusJadwal') kirim('jadwalStatus', { baris: t.dataset.b, nama: t.dataset.n, status: t.value }).catch(function (x) { tampil(); kabar(x.message, 1); });
 });
