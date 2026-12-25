@@ -121,7 +121,8 @@ nav .merek b{display:block;font-size:29px;letter-spacing:-.04em;line-height:1} n
 .pinToko{width:40px;height:40px;border-radius:50% 50% 50% 4px;background:var(--merah);border:3px solid #fff;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.5)} .pinToko svg{width:21px;height:21px;fill:none;stroke:#fff;stroke-width:2;stroke-linejoin:round}
 .labelRadius{background:var(--navy);color:#fff;border-radius:10px;font-weight:700;font-size:12px;line-height:20px;text-align:center}
 .atasPeta{flex-wrap:nowrap} .ruas{display:inline-flex;background:#E1E8F2;border-radius:10px;padding:3px;flex:none} .ruas button{border:0;background:none;border-radius:8px;padding:7px 13px;min-height:36px;font-weight:600;font-size:14px;white-space:nowrap} .ruas button[aria-pressed=true]{background:#fff;color:var(--navy);box-shadow:0 1px 3px rgba(20,45,78,.2)}
-#legenda .lencana{width:22px;height:22px;margin-left:-5px} .cip .angka{font-weight:800} .pisah{flex-basis:100%;height:0}
+.kel .lencana{width:22px;height:22px;margin-left:-5px} .cip .angka{font-weight:800}
+.kelompok{display:grid;gap:10px} .kel{display:grid;grid-template-columns:136px minmax(0,1fr);gap:14px;align-items:center;background:#fff;border:1px solid var(--garis);border-radius:12px;padding:11px 14px} .kel>div:first-child b{display:block;font-size:14.5px;color:var(--navy);line-height:1.3} .kel .cip:not(.pilih){background:var(--latar)}
 .petaPanel{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:14px} .panel{height:max(560px,calc(100vh - 150px));display:flex;flex-direction:column;padding:14px} .panel>.ruas{display:flex} .panel>.ruas button{flex:1} .isiPanel{overflow:auto;flex:1;margin-top:12px;padding-bottom:64px}
 .fakta.f2{grid-template-columns:1fr 1fr}
 .matriks{table-layout:fixed;margin-top:8px} .matriks th,.matriks td{padding:2px;border:0;text-align:center;vertical-align:middle} .matriks tr>:first-child{width:86px;text-align:left} .matriks tr>:last-child{width:40px;font-size:13px} .matriks button{border:0;border-radius:6px;width:100%;min-height:36px;padding:0;background:none;font-weight:700;font-size:13px;font-variant-numeric:tabular-nums} .matriks thead button{display:grid;justify-items:center;gap:2px} .matriks small{font-size:11px;color:var(--redup)} .matriks tbody th button{text-align:left;font-size:13px;color:var(--teks);white-space:nowrap} .matriks button[aria-pressed=true]{outline:3px solid var(--merah);outline-offset:-1px} .matriks td button:not(:disabled):hover{filter:brightness(1.15)} .matriks button:disabled{cursor:default;opacity:.4}
@@ -161,7 +162,7 @@ dialog .badan{padding:16px 20px 22px} .tutup{border:0;background:var(--latar);bo
   .sampul{grid-template-columns:minmax(0,1fr)} .sampul .gambar{order:-1;height:200px;border-bottom:6px solid var(--merah)} .sampul .gambar::before,.sampul .nama::before{display:none} .sampul .gambar img,.sampul .gambar svg.titikpeta{clip-path:none} .sampul .teks{padding:20px 18px} .sampul .nama{font-size:46px} .sampul h1{margin-top:16px}
   .kartu.ringkas{grid-template-columns:1fr 1fr;padding:0} .ringkas>div{padding:13px 15px} .ringkas>div:nth-child(odd){border-left:0} .ringkas>div:nth-child(n+3){border-top:1px solid var(--garis)} .ringkas b{font-size:21px}
   .daftar>li.catatan{display:block} .catatan .tombol{margin-top:8px}
-  #peta{height:62dvh;min-height:360px} .petaPanel{grid-template-columns:minmax(0,1fr)} .panel{height:auto} .isiPanel{max-height:none;padding-bottom:0} .atasPeta{flex-wrap:wrap} .atasPeta .ruas{width:100%} .atasPeta .ruas button{flex:1;padding:7px 4px} .saring#legenda{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px} #legenda .cip{flex:none} .pisah{flex-basis:1px;flex:none;height:30px;background:var(--garis)} .tahapan dl{grid-template-columns:1fr;gap:1px} .tahapan dd{margin-bottom:7px} .kartu{padding:15px} h1{font-size:22px}
+  #peta{height:62dvh;min-height:360px} .petaPanel{grid-template-columns:minmax(0,1fr)} .panel{height:auto} .isiPanel{max-height:none;padding-bottom:0} .atasPeta{flex-wrap:wrap} .atasPeta .ruas{width:100%} .atasPeta .ruas button{flex:1;padding:7px 4px} .kel{grid-template-columns:minmax(0,1fr);gap:8px;padding:10px 0 9px} .kel>div:first-child{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:0 12px} .kel .saring{flex-wrap:nowrap;overflow-x:auto;padding:0 12px 4px} .kel .cip{flex:none} .tahapan dl{grid-template-columns:1fr;gap:1px} .tahapan dd{margin-bottom:7px} .kartu{padding:15px} h1{font-size:22px}
 }
 @media print{
   @page{size:A4;margin:13mm} body{background:#fff;font-size:12px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -220,7 +221,7 @@ function namaBulan(b) { return BULAN[+b.slice(5) - 1] + ' ' + b.slice(0, 4); }
 function geserBulan(b, n) { var d = new Date(b + '-01'); d.setUTCMonth(d.getUTCMonth() + n); return d.toISOString().slice(0, 7); }
 var BLN = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
 
-var D = null, P = [], PK = {}, token = '', hal = 'beranda', aksi = {}, S = { kondisi: {}, lama: false, kat: '', cari: '', zona: '', tahap: 'semua', panel: 'analisis', ukur: 'jumlah', periode: 'semua', batas: 60 };
+var D = null, P = [], PK = {}, token = '', hal = 'beranda', aksi = {}, S = { kondisi: {}, lama: false, kat: [], cari: '', zona: '', tahap: 'semua', panel: 'analisis', ukur: 'jumlah', periode: 'semua', batas: 60 };
 
 /* ===== ALAT BANTU ===== */
 function $(s, r) { return (r || document).querySelector(s); }
@@ -507,7 +508,7 @@ HAL.peta = function () {
   var est = P.filter(function (p) { return !p.tepat && p.wil; }).length;
   return judul('Peta perusahaan', '<span id="nPeta"></span>', admin() && est ? '<button class="btn" data-a="rapikan">Rapikan ' + est + ' lokasi</button>' : '') +
     '<div class="baris atasPeta"><input id="cariPeta" type="search" placeholder="Cari nama, alamat, atau kode" aria-label="Cari di peta" value="' + esc(S.cari) + '"><div class="ruas" role="group" aria-label="Tahap kunjungan">' + [['semua', 'Semua'], ['pra', 'Pra kunjungan'], ['pasca', 'Pasca kunjungan']].map(function (t) { return '<button data-a="tahap" data-t="' + t[0] + '" aria-pressed="' + (S.tahap === t[0]) + '">' + t[1] + '</button>'; }).join('') + '</div></div>' +
-    '<div class="saring" id="legenda"></div>' +
+    '<div class="kelompok" id="legenda"></div>' +
     '<div class="petaPanel"><div id="peta"></div><section class="kartu panel" id="panel" aria-label="Analisis"></section></div>' +
     '<p class="kecil redup">Warna dan ikon pin = jenis perusahaan. Titik kecil di sudutnya = kondisi. Tanda ± dan garis putus-putus berarti lokasi masih perkiraan kelurahan, jadi zona radiusnya bisa meleset. Betulkan lewat Atur pin.</p>';
 };
@@ -540,16 +541,18 @@ function ikonGugus(c) {
   return L.divIcon({ className: '', iconSize: [s, s], html: '<div class="gugus" data-tip="' + esc(isiGugus(a)) + '" style="width:' + s + 'px;height:' + s + 'px;background:conic-gradient(' + g + ')"><span>' + n + '</span></div>' });
 }
 /* Kondisi yang dipilih ditampilkan. Tidak ada yang dipilih = semua tampil. */
+function pilihJenis(k) { return S.kat.indexOf(k) >= 0; }
+function ubahJenis(k) { S.kat = pilihJenis(k) ? S.kat.filter(function (x) { return x !== k; }) : S.kat.concat(k); }
 function saringP() {
   var q = rapi(S.cari), ada = Object.keys(S.kondisi).some(function (k) { return S.kondisi[k]; });
-  return P.filter(function (p) { return (!ada || S.kondisi[p.kondisi]) && (!S.lama || p.lama) && (!S.kat || p.kat === S.kat) && (!q || rapi(p.kode + ' ' + p.nama + ' ' + p.alamat).indexOf(q) >= 0); });
+  return P.filter(function (p) { return (!ada || S.kondisi[p.kondisi]) && (!S.lama || p.lama) && (!S.kat.length || pilihJenis(p.kat)) && (!q || rapi(p.kode + ' ' + p.nama + ' ' + p.alamat).indexOf(q) >= 0); });
 }
 function saringPeta(kecuali) {
-  var kat = S.kat; if (kecuali) S.kat = ''; var a = saringP(); S.kat = kat;
+  var kat = S.kat; if (kecuali) S.kat = []; var a = saringP(); S.kat = kat;
   return a.filter(function (p) { return cocokTahap(p, S.tahap) && (kecuali || S.zona === '' || p.zona === S.zona); });
 }
-function adaSaringan() { return S.cari || S.kat || S.lama || S.zona !== '' || S.tahap !== 'semua' || Object.keys(S.kondisi).some(function (k) { return S.kondisi[k]; }); }
-function bersihkan() { S.kondisi = {}; S.lama = false; S.kat = ''; S.cari = ''; S.zona = ''; S.tahap = 'semua'; }
+function adaSaringan() { return S.cari || S.kat.length || S.lama || S.zona !== '' || S.tahap !== 'semua' || Object.keys(S.kondisi).some(function (k) { return S.kondisi[k]; }); }
+function bersihkan() { S.kondisi = {}; S.lama = false; S.kat = []; S.cari = ''; S.zona = ''; S.tahap = 'semua'; }
 function isiPeta(muat) {
   gambarPanel();
   if (!gugus) return; gugus.clearLayers(); pinK = {};
@@ -570,13 +573,19 @@ function popup(p) {
 
 /* --- Panel analisis: semua angka mengikuti saringan yang sedang aktif --- */
 var UKUR = { jumlah: 'Jumlah', belum: 'Belum dikunjungi', persen: '% dikunjungi' };
+/* Satu kelompok tombol saringan dengan judulnya. */
+function kelompok(j, isi) { return '<div class="kel" role="group" aria-label="' + j + '"><div><b>' + j + '</b></div><div class="saring">' + isi + '</div></div>'; }
+function cipJenis(a, per) { return D.kategori.map(function (k) { return '<button class="cip' + (pilihJenis(k) ? ' pilih' : '') + '" data-a="' + a + '" data-k="' + esc(k) + '" aria-pressed="' + pilihJenis(k) + '">' + lencana(k) + esc(k) + ' <b class="angka">' + (per[k] || 0) + '</b></button>'; }).join(''); }
 function gambarPanel() {
   var el = $('#panel'); if (!el) return;
   var a = saringPeta(), luas = saringPeta(true), per = {};
   luas.forEach(function (p) { if (S.zona === '' || p.zona === S.zona) per[p.kat] = (per[p.kat] || 0) + 1; });
-  $('#legenda').innerHTML = D.kategori.map(function (k) { return '<button class="cip' + (S.kat === k ? ' pilih' : '') + '" data-a="pilihKat" data-k="' + esc(k) + '" aria-pressed="' + (S.kat === k) + '">' + lencana(k) + esc(k) + ' <b class="angka">' + (per[k] || 0) + '</b></button>'; }).join('') + '<span class="pisah"></span>' +
-    Object.keys(KONDISI).map(function (k) { return '<button class="cip' + (S.kondisi[k] ? ' pilih' : '') + '" data-a="saring" data-k="' + k + '" title="' + KONDISI[k].t(D.atur) + '" aria-pressed="' + !!S.kondisi[k] + '"><i class="titik" style="background:' + KONDISI[k].w + '"></i>' + KONDISI[k].n + '</button>'; }).join('') +
-    '<button class="cip' + (S.lama ? ' pilih' : '') + '" data-a="saringLama" aria-pressed="' + S.lama + '"><i class="titik lama" style="background:#fff;margin:0 3px"></i>Lama tidak dikunjungi</button>';
+  var geser = $$('#legenda .saring').map(function (x) { return x.scrollLeft; });
+  $('#legenda').innerHTML = kelompok('Jenis perusahaan', cipJenis('pilihKat', per)) +
+    kelompok('Kondisi', Object.keys(KONDISI).map(function (k) { return '<button class="cip' + (S.kondisi[k] ? ' pilih' : '') + '" data-a="saring" data-k="' + k + '" title="' + KONDISI[k].t(D.atur) + '" aria-pressed="' + !!S.kondisi[k] + '"><i class="titik" style="background:' + KONDISI[k].w + '"></i>' + KONDISI[k].n + '</button>'; }).join('') +
+    '<button class="cip' + (S.lama ? ' pilih' : '') + '" data-a="saringLama" aria-pressed="' + S.lama + '"><i class="titik lama" style="background:#fff;margin:0 3px"></i>Lama tidak dikunjungi</button>');
+  // Di HP tombolnya bisa digeser. Posisinya dipertahankan setelah tombol ditekan.
+  $$('#legenda .saring').forEach(function (x, i) { x.scrollLeft = geser[i] || 0; });
   var tanpa = a.filter(function (p) { return !p.pos; }).length;
   $('#nPeta').innerHTML = a.length + ' dari ' + P.length + ' perusahaan' + (tanpa ? ', ' + tanpa + ' tanpa lokasi' : '') + (adaSaringan() ? ' <button class="tautan" data-a="bersih">Hapus saringan</button>' : '');
   var gulir = $('.isiPanel', el), y = gulir && S.panel === 'daftar' ? gulir.scrollTop : 0;
@@ -590,13 +599,13 @@ function panelAnalisis(a, luas) {
   if (S.ukur === 'persen') maks = 100;
   var persen = S.ukur === 'persen' ? '%' : '';
   function kotakSel(z, k) {
-    var h = sel[z + k], t = h.v === null ? 0 : h.v / maks, on = S.zona === z && S.kat === k;
+    var h = sel[z + k], t = h.v === null ? 0 : h.v / maks, on = S.zona === z && S.kat.length === 1 && pilihJenis(k);
     return '<td><button data-a="sel" data-z="' + z + '" data-k="' + esc(k) + '" aria-pressed="' + on + '"' + (h.n ? '' : ' disabled') + ' style="background:rgba(14,58,134,' + (h.n ? .06 + t * .84 : 0).toFixed(2) + ');color:' + (t > .45 ? '#fff' : 'var(--teks)') + '" title="' + esc(k) + ', ' + zonaNama(z) + ': ' + h.n + ' perusahaan, ' + h.s + ' sudah dikunjungi">' + (h.n ? h.v + persen : '·') + '</button></td>';
   }
   var f = faktaTahap(a);
   return '<div class="fakta f2">' + f.map(function (x) { return '<div><span class="kecil redup">' + x[0] + '</span><b class="angka">' + x[1] + '</b></div>'; }).join('') + '</div>' +
     '<div class="baris antara" style="margin-top:16px"><h2>Radius × jenis</h2>' + (S.tahap !== 'semua' ? '' : '<select id="ukur" aria-label="Angka yang ditampilkan" style="width:auto;min-height:34px;padding:4px 8px">' + opsi(Object.keys(UKUR).map(function (k) { return [k, UKUR[k]]; }), S.ukur) + '</select>') + '</div>' +
-    '<table class="matriks"><thead><tr><th></th>' + D.kategori.map(function (k) { return '<th><button data-a="pilihKat" data-k="' + esc(k) + '" title="' + esc(k) + '" aria-label="' + esc(k) + '" aria-pressed="' + (S.kat === k) + '">' + lencana(k) + '<small>' + jenis(k).kode + '</small></button></th>'; }).join('') + '<th>Total</th></tr></thead><tbody>' +
+    '<table class="matriks"><thead><tr><th></th>' + D.kategori.map(function (k) { return '<th><button data-a="pilihKat" data-k="' + esc(k) + '" title="' + esc(k) + '" aria-label="' + esc(k) + '" aria-pressed="' + pilihJenis(k) + '">' + lencana(k) + '<small>' + jenis(k).kode + '</small></button></th>'; }).join('') + '<th>Total</th></tr></thead><tbody>' +
     Z.map(function (z) { var h = hitungSel(luas.filter(function (p) { return p.zona === z; })); return '<tr><th><button data-a="pilihZona" data-z="' + z + '" aria-pressed="' + (S.zona === z) + '"><i class="kotakZ" style="background:' + ZW[z] + '"></i>' + zonaNama(z) + '</button></th>' + D.kategori.map(function (k) { return kotakSel(z, k); }).join('') + '<td class="angka"><b>' + (h.v === null ? '–' : h.v + persen) + '</b></td></tr>'; }).join('') + '</tbody></table>' +
     '<p class="kecil redup" style="margin-top:6px">Klik angka, zona, atau ikon untuk menyaring peta. Klik lagi untuk membatalkan.</p>' +
     '<h2 style="margin-top:16px">Kesimpulan</h2><ul class="simpul">' + simpulan(a, luas).map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>';
@@ -615,10 +624,10 @@ function simpulan(a, luas) {
   function terbanyak(b, f) { return peringkat(b, function (p) { return [[f(p), 1]]; })[0]; }
   if (S.tahap !== 'pasca' && baru.length) {
     var z = baru.filter(function (p) { return p.zona === baru[0].zona; }), t = terbanyak(z, function (p) { return p.kat; });
-    o.push('Di zona <b>' + zonaNama(baru[0].zona) + '</b> masih ada <b>' + z.length + '</b> perusahaan yang belum dikunjungi' + (S.kat ? '.' : ', terbanyak <b>' + esc(t[0]) + '</b> (' + t[1] + ').'));
+    o.push('Di zona <b>' + zonaNama(baru[0].zona) + '</b> masih ada <b>' + z.length + '</b> perusahaan yang belum dikunjungi' + (S.kat.length === 1 ? '.' : ', terbanyak <b>' + esc(t[0]) + '</b> (' + t[1] + ').'));
     o.push('Terdekat yang belum dikunjungi: ' + baru.slice(0, 3).map(function (p) { return namaPT(p) + ' (' + jarakTeks(p) + ')'; }).join(', ') + '.');
   }
-  if (S.tahap !== 'pra' && !S.kat) {
+  if (S.tahap !== 'pra' && !S.kat.length) {
     var r = D.kategori.map(function (k) { var b = a.filter(function (p) { return p.kat === k; }); return [k, b.length, b.filter(function (p) { return p.kondisi !== 'baru'; }).length]; }).filter(function (x) { return x[1] >= 5; }).sort(function (x, y) { return x[2] / x[1] - y[2] / y[1]; });
     if (S.tahap === 'semua' && r.length > 1) o.push('Cakupan kunjungan tertinggi: <b>' + esc(r[r.length - 1][0]) + '</b> (' + Math.round(r[r.length - 1][2] / r[r.length - 1][1] * 100) + '%). Terendah: <b>' + esc(r[0][0]) + '</b> (' + Math.round(r[0][2] / r[0][1] * 100) + '%).');
   }
@@ -643,9 +652,9 @@ function panelDaftar(a) {
 aksi.lagiPeta = function () { S.batas += 100; gambarPanel(); };
 aksi.panel = function (e) { S.panel = e.dataset.t; gambarPanel(); };
 aksi.tahap = function (e) { S.tahap = e.dataset.t; S.ukur = 'jumlah'; $$('[data-a=tahap]').forEach(function (b) { b.setAttribute('aria-pressed', b === e); }); isiPeta(true); };
-aksi.pilihKat = function (e) { S.kat = S.kat === e.dataset.k ? '' : e.dataset.k; isiPeta(true); };
+aksi.pilihKat = function (e) { ubahJenis(e.dataset.k); isiPeta(true); };
 aksi.pilihZona = function (e) { var z = +e.dataset.z; S.zona = S.zona === z ? '' : z; isiPeta(true); };
-aksi.sel = function (e) { var z = +e.dataset.z, k = e.dataset.k, sama = S.zona === z && S.kat === k; S.zona = sama ? '' : z; S.kat = sama ? '' : k; isiPeta(true); };
+aksi.sel = function (e) { var z = +e.dataset.z, k = e.dataset.k, sama = S.zona === z && S.kat.length === 1 && pilihJenis(k); S.zona = sama ? '' : z; S.kat = sama ? [] : [k]; isiPeta(true); };
 aksi.bersih = function () { bersihkan(); $('#cariPeta').value = ''; $$('[data-a=tahap]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.t === 'semua'); }); isiPeta(true); };
 aksi.fokus = function (e) {
   var p = PK[e.dataset.k], m = pinK[p.k]; if (!m) return aksi.detail(e);
@@ -774,14 +783,16 @@ aksi.simpanJadwal = function (e) {
 
 /* --- Perusahaan --- */
 HAL.perusahaan = function () {
+  var jml = {}; P.forEach(function (p) { jml[p.kat] = (jml[p.kat] || 0) + 1; });
   return judul('Perusahaan', '<span id="nPT"></span>', '<button class="btn" data-a="formPT">Tambah perusahaan</button>') +
-    '<div class="baris" style="flex-wrap:nowrap"><input id="cariPT" type="search" placeholder="Cari nama, alamat, atau kode" aria-label="Cari perusahaan" value="' + esc(S.cari) + '"><select id="katPT" aria-label="Kategori">' + opsi([['', 'Semua kategori']].concat(D.kategori), S.kat) + '</select></div>' +
-    '<div class="saring">' + Object.keys(KONDISI).map(function (k) { return '<button class="cip' + (S.kondisi[k] ? ' pilih' : '') + '" data-a="saringPT" data-k="' + k + '" aria-pressed="' + !!S.kondisi[k] + '"><i class="titik" style="background:' + KONDISI[k].w + '"></i>' + KONDISI[k].n + '</button>'; }).join('') + '</div><section class="kartu" id="tabelPT"></section>';
+    '<input id="cariPT" type="search" placeholder="Cari nama, alamat, atau kode" aria-label="Cari perusahaan" value="' + esc(S.cari) + '"><div class="kelompok">' +
+    kelompok('Jenis perusahaan', cipJenis('jenisPT', jml)) + kelompok('Kondisi', Object.keys(KONDISI).map(function (k) { return '<button class="cip' + (S.kondisi[k] ? ' pilih' : '') + '" data-a="saringPT" data-k="' + k + '" aria-pressed="' + !!S.kondisi[k] + '"><i class="titik" style="background:' + KONDISI[k].w + '"></i>' + KONDISI[k].n + '</button>'; }).join('')) + '</div><section class="kartu" id="tabelPT"></section>';
 };
 HAL.perusahaan.siap = function () {
   S.lama = false; var a = saringP(); $('#nPT').textContent = a.length + ' dari ' + P.length + ' perusahaan';
-  $('#tabelPT').innerHTML = a.length ? '<ul class="daftar">' + a.slice(0, S.batas).map(function (p) { return '<li>' + lencana(p.kat) + '<div style="flex:1">' + namaPT(p) + '<span class="kecil redup">' + p.kode + ', ' + jarakTeks(p) + '. ' + esc(p.alamat) + '</span></div>' + label(p) + '</li>'; }).join('') + '</ul>' + (a.length > S.batas ? '<button class="btn" data-a="lagi">Tampilkan lagi</button>' : '') : '<p class="kosong">Tidak ada yang cocok. Ubah kata pencarian, kategori, atau kondisi yang dipilih.</p>';
+  $('#tabelPT').innerHTML = a.length ? '<ul class="daftar">' + a.slice(0, S.batas).map(function (p) { return '<li>' + lencana(p.kat) + '<div style="flex:1">' + namaPT(p) + '<span class="kecil redup">' + p.kode + ', ' + jarakTeks(p) + '. ' + esc(p.alamat) + '</span></div>' + label(p) + '</li>'; }).join('') + '</ul>' + (a.length > S.batas ? '<button class="btn" data-a="lagi">Tampilkan lagi</button>' : '') : '<p class="kosong">Tidak ada yang cocok. Ubah kata pencarian, jenis, atau kondisi yang dipilih.</p>';
 };
+aksi.jenisPT = function (e) { ubahJenis(e.dataset.k); e.classList.toggle('pilih'); e.setAttribute('aria-pressed', pilihJenis(e.dataset.k)); S.batas = 60; HAL.perusahaan.siap(); };
 aksi.saringPT = function (e) { var k = e.dataset.k; S.kondisi[k] = !S.kondisi[k]; e.classList.toggle('pilih'); e.setAttribute('aria-pressed', !!S.kondisi[k]); HAL.perusahaan.siap(); };
 aksi.lagi = function () { S.batas += 100; HAL.perusahaan.siap(); };
 aksi.detail = function (e) {
@@ -1086,7 +1097,7 @@ var TIP = {
   tutup: 'Tutup', sampul: 'Pasang atau ganti foto toko di Beranda',
   tahap: function (b) { return { semua: 'Tampilkan semua perusahaan', pra: 'Hanya yang perlu didatangi, untuk merencanakan kunjungan', pasca: 'Hanya yang sudah dikunjungi, untuk melihat hasil dan tindak lanjutnya' }[b.dataset.t]; },
   panel: function (b) { return b.dataset.t === 'daftar' ? 'Daftar perusahaan, diurutkan dari yang terdekat ke toko' : 'Angka dan kesimpulan dari perusahaan yang sedang tampil'; },
-  pilihKat: function (b) { return S.kat === b.dataset.k ? 'Klik untuk menampilkan semua jenis lagi' : 'Tampilkan hanya ' + b.dataset.k; },
+  pilihKat: tipJenis, jenisPT: tipJenis,
   pilihZona: function (b) { return String(S.zona) === b.dataset.z ? 'Klik untuk menampilkan semua zona lagi' : 'Tampilkan hanya zona ' + zonaNama(+b.dataset.z) + ' dari toko'; },
   saring: tipKondisi, saringPT: tipKondisi, kePeta: function (b) { return KONDISI[b.dataset.k] || b.dataset.k === 'lama' ? tipKondisi(b).replace(/Klik.*$/, 'Klik untuk melihatnya di peta.') : 'Buka halaman Peta'; },
   saringLama: function () { return TIP_LAMA + '\nKlik untuk menyaring.'; },
@@ -1116,6 +1127,7 @@ var TIP_KATA = {
   'Sudah belanja': 'Perusahaan yang punya catatan penjualan', 'Sudah terjadwal': 'Perusahaan yang sudah masuk jadwal kunjungan', 'Tindak lanjut jatuh tempo': 'Tanggal tindak lanjutnya hari ini atau sudah lewat', 'Sales project': 'Total dari tab REKAP di spreadsheet'
 };
 var TIP_LAMA = 'Kunjungan terakhirnya sudah melewati batas hari di Pengaturan';
+function tipJenis(b) { return pilihJenis(b.dataset.k) ? 'Klik untuk membatalkan pilihan ini' : S.kat.length ? 'Tampilkan juga ' + b.dataset.k : 'Tampilkan hanya ' + b.dataset.k; }
 function tipKondisi(b) { var k = b.dataset.k; return (k === 'lama' ? TIP_LAMA : KONDISI[k].t(D.atur)) + '\nKlik untuk menyaring.'; }
 var tipT = 0, tipEl = null, tipLama = false;
 function cariTip(t) {
@@ -1184,7 +1196,7 @@ document.addEventListener('click', function (e) { var b = e.target.closest('[dat
 document.addEventListener('input', function (e) { var i = e.target.id; if (i === 'cariPeta') { S.cari = e.target.value; S.batas = 60; isiPeta(); } if (i === 'cariPT') { S.cari = e.target.value; S.batas = 60; HAL.perusahaan.siap(); } });
 document.addEventListener('change', function (e) {
   var t = e.target;
-  if (t.id === 'ukur') { S.ukur = t.value; gambarPanel(); } if (t.id === 'katPT') { S.kat = t.value; HAL.perusahaan.siap(); }
+  if (t.id === 'ukur') { S.ukur = t.value; gambarPanel(); }
   if (t.id === 'blnLap') { S.bulan = t.value; tampil(); }
   if (t.id === 'periode') { S.periode = t.value; tampil(); }
   if (t.dataset.u === 'statusJadwal') kirim('jadwalStatus', { baris: t.dataset.b, nama: t.dataset.n, status: t.value }).catch(function (x) { tampil(); kabar(x.message, 1); });
