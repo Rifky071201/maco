@@ -146,6 +146,8 @@ dialog .badan{padding:16px 20px 22px} .tutup{border:0;background:var(--latar);bo
 .saran{border:1px solid var(--garis);border-radius:8px;max-height:220px;overflow:auto;background:#fff} .saran button{display:block;width:100%;border:0;border-bottom:1px solid var(--latar);background:none;padding:9px 11px;text-align:left} .saran button:hover{background:var(--birumuda)}
 .fakta{display:grid;grid-template-columns:repeat(3,1fr);gap:10px} .fakta div{background:var(--latar);border-radius:9px;padding:10px 12px} .fakta b{display:block;font-size:17px;line-height:1.3}
 #kabar{position:fixed;inset:auto auto 26px 50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 18px;border-radius:9px;font-weight:600;z-index:3000;max-width:calc(100vw - 32px);border:0;margin:0} #kabar.salah{background:var(--bahaya)}
+#tip{position:fixed;inset:auto;margin:0;border:0;max-width:min(290px,calc(100vw - 20px));background:#14233D;color:#fff;padding:9px 12px;border-radius:9px;font-size:13.5px;line-height:1.4;font-weight:500;white-space:pre-line;pointer-events:none;box-shadow:0 5px 18px rgba(14,35,61,.3)}
+@media (hover:none){button,.btn,[data-tip]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}}
 #sibuk{position:fixed;top:0;left:0;right:0;height:3px;background:var(--biru);z-index:4000;animation:jalan 1.1s infinite ease-in-out;transform-origin:left}
 @keyframes jalan{0%{transform:scaleX(0)}60%{transform:scaleX(1)}100%{transform:scaleX(1);opacity:0}}
 @media(prefers-reduced-motion:reduce){#sibuk{animation:none}.pita button{transition:none}}
@@ -163,7 +165,7 @@ dialog .badan{padding:16px 20px 22px} .tutup{border:0;background:var(--latar);bo
 }
 @media print{
   @page{size:A4;margin:13mm} body{background:#fff;font-size:12px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  nav,#catat,#kabar,#sibuk,.noCetak{display:none!important} #app{display:block} main{padding:0;max-width:none} .kartu{padding:11px 13px;break-inside:avoid} .kolom2{grid-template-columns:1fr 1fr!important} .tumpuk{gap:10px}
+  nav,#catat,#kabar,#tip,#sibuk,.noCetak{display:none!important} #app{display:block} main{padding:0;max-width:none} .kartu{padding:11px 13px;break-inside:avoid} .kolom2{grid-template-columns:1fr 1fr!important} .tumpuk{gap:10px}
   .kepalaCetak{display:block} .corong{gap:2px;margin-top:6px} .corong button{min-height:25px;padding:0;gap:12px;grid-template-columns:100px minmax(0,1fr) 210px} .corong br{display:none} .corong b.angka{font-size:14px;margin-right:8px} .corong .isi{height:16px;grid-column:auto;grid-row:auto} .ringkas{grid-template-columns:repeat(4,1fr)!important} .ringkas>div{border-top:0!important;border-left:1px solid var(--garis)!important;padding:9px 12px} .ringkas>div:first-child{border-left:0!important} .ringkas b{font-size:19px} th,td{padding:5px 8px 5px 0} .tautan{color:inherit}
 }
 </style>
@@ -178,6 +180,7 @@ dialog .badan{padding:16px 20px 22px} .tutup{border:0;background:var(--latar);bo
 </div>
 <dialog id="dlg"></dialog>
 <div id="kabar" popover="manual" role="status"></div>
+<div id="tip" popover="manual" role="tooltip"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.min.js"></script>
@@ -516,6 +519,9 @@ HAL.peta.siap = function () {
   var o = { referrerPolicy: 'strict-origin-when-cross-origin', attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a>', maxZoom: 19 };
   var utama = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', o).addTo(peta), cadang = L.tileLayer('https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png', o), gagal = 0;
   utama.on('tileerror', function () { if (++gagal === 6 && peta.hasLayer(utama)) { peta.removeLayer(utama); cadang.addTo(peta); } });
+  // Jika dalam 8 detik belum ada gambar peta yang masuk, pakai peta cadangan.
+  var masuk = 0, ini = peta; utama.on('tileload', function () { masuk++; });
+  setTimeout(function () { if (peta === ini && !masuk && peta.hasLayer(utama)) { peta.removeLayer(utama); cadang.addTo(peta); } }, 8000);
   var cincin = L.layerGroup([3, 2, 1].map(function (n) { return L.circle(T, { radius: r * n, interactive: false, color: '#0E3A86', weight: n === 1 ? 2.5 : 1.8, dashArray: n === 1 ? '' : '7 6', opacity: .75, fillColor: '#1558C0', fillOpacity: .035 }); }).concat([1, 2, 3].map(function (n) {
     return L.marker([T[0] + D.atur.radius_km * n / 110.6, T[1]], { interactive: false, keyboard: false, zIndexOffset: 1500, icon: L.divIcon({ className: '', iconSize: [58, 20], html: '<div class="labelRadius">' + D.atur.radius_km * n + ' km</div>' }) });
   }))).addTo(peta);
@@ -525,12 +531,13 @@ HAL.peta.siap = function () {
   gugus = L.markerClusterGroup({ maxClusterRadius: 46, showCoverageOnHover: false, iconCreateFunction: ikonGugus }).addTo(peta);
   if (pandang) { peta.setView(pandang[0], pandang[1], { animate: false }); isiPeta(); } else isiPeta(true);
 };
+function isiGugus(a) { return a.length + ' perusahaan berdekatan\n' + peringkat(a, function (m) { return [[m.options.kat, 1]]; }).map(function (x) { return x[0] + ': ' + x[1]; }).join('\n') + '\nKlik untuk memperbesar.'; }
 /* Cincin di tepi gugus menunjukkan perbandingan jenis perusahaan di dalamnya. */
 function ikonGugus(c) {
   var a = c.getAllChildMarkers(), n = a.length, s = n < 10 ? 38 : n < 50 ? 46 : 56, h = {}, sudut = 0;
   a.forEach(function (m) { h[m.options.warna] = (h[m.options.warna] || 0) + 1; });
   var g = Object.keys(h).sort(function (x, y) { return h[y] - h[x]; }).map(function (w) { var d = sudut; sudut += h[w] / n * 360; return w + ' ' + d.toFixed(1) + 'deg ' + sudut.toFixed(1) + 'deg'; }).join(',');
-  return L.divIcon({ className: '', iconSize: [s, s], html: '<div class="gugus" style="width:' + s + 'px;height:' + s + 'px;background:conic-gradient(' + g + ')"><span>' + n + '</span></div>' });
+  return L.divIcon({ className: '', iconSize: [s, s], html: '<div class="gugus" data-tip="' + esc(isiGugus(a)) + '" style="width:' + s + 'px;height:' + s + 'px;background:conic-gradient(' + g + ')"><span>' + n + '</span></div>' });
 }
 /* Kondisi yang dipilih ditampilkan. Tidak ada yang dipilih = semua tampil. */
 function saringP() {
@@ -548,7 +555,7 @@ function isiPeta(muat) {
   if (!gugus) return; gugus.clearLayers(); pinK = {};
   var b = saringPeta().filter(function (p) { return p.pos; });
   gugus.addLayers(b.map(function (p) {
-    var j = jenis(p.kat), m = L.marker(p.pos, { warna: j.w, title: p.nama, alt: p.nama + ', ' + p.kat + ', ' + KONDISI[p.kondisi].n, icon: L.divIcon({ className: '', iconSize: [30, 30], popupAnchor: [0, -12], html: '<div class="pinJ' + (p.tepat ? '' : ' kira') + (p.lama ? ' lama' : '') + '" style="background:' + j.w + '">' + j.i + '<i style="background:' + KONDISI[p.kondisi].w + '"></i></div>' }) });
+    var j = jenis(p.kat), m = L.marker(p.pos, { warna: j.w, kat: p.kat, title: p.nama + '\n' + p.kat + '. ' + KONDISI[p.kondisi].n + (p.tepat ? '' : '\nLokasi masih perkiraan') + '\nKlik untuk melihat detail.', alt: p.nama + ', ' + p.kat + ', ' + KONDISI[p.kondisi].n, icon: L.divIcon({ className: '', iconSize: [30, 30], popupAnchor: [0, -12], html: '<div class="pinJ' + (p.tepat ? '' : ' kira') + (p.lama ? ' lama' : '') + '" style="background:' + j.w + '">' + j.i + '<i style="background:' + KONDISI[p.kondisi].w + '"></i></div>' }) });
     m.bindPopup(function () { return popup(p); }); return pinK[p.k] = m;
   }));
   if (!muat) return;
@@ -1058,6 +1065,103 @@ aksi.formPT = function (e) {
 function kecilkan(file) {
   return new Promise(function (ya, tidak) { var u = URL.createObjectURL(file), i = new Image(); i.onerror = tidak; i.onload = function () { var s = Math.min(1, 1280 / Math.max(i.width, i.height)), c = document.createElement('canvas'); c.width = i.width * s; c.height = i.height * s; c.getContext('2d').drawImage(i, 0, 0, c.width, c.height); URL.revokeObjectURL(u); ya(c.toDataURL('image/jpeg', .75)); }; i.src = u; });
 }
+
+/* ===== KETERANGAN TOMBOL =====
+   Muncul saat kursor berhenti di tombol, saat berpindah dengan tombol Tab, atau saat tombol ditekan lama di HP.
+   Ubah kalimatnya di sini. Kunci TIP = isi data-a pada tombol. */
+var TIP_MENU = {
+  beranda: 'Ringkasan hari ini: kondisi perusahaan, tindak lanjut, jadwal, dan prioritas',
+  peta: 'Sebaran perusahaan di peta, lengkap dengan radius dan analisisnya',
+  jadwal: 'Daftar kunjungan yang direncanakan, dan tempat membuat jadwal baru',
+  perusahaan: 'Cari, lihat, dan tambah data perusahaan',
+  penjualan: 'Catatan penjualan dan pencocokan dengan data kasir',
+  laporan: 'Laporan bulanan yang bisa disimpan sebagai PDF atau Excel',
+  performa: 'Target, corong penjualan, dan hasil kerja PIC',
+  pengaturan: 'Akun, email pengingat, aturan warna dan jadwal, serta cadangan data'
+};
+var TIP = {
+  ke: function (b) { return TIP_MENU[b.dataset.h]; },
+  lain: 'Buka menu lainnya', catat: 'Catat kunjungan, penjualan, atau perusahaan baru',
+  segarkan: 'Ambil data terbaru dari spreadsheet', keluar: 'Keluar dari akun ini di perangkat ini', pasang: 'Pasang MACO seperti aplikasi biasa di HP atau komputer',
+  tutup: 'Tutup', sampul: 'Pasang atau ganti foto toko di Beranda',
+  tahap: function (b) { return { semua: 'Tampilkan semua perusahaan', pra: 'Hanya yang perlu didatangi, untuk merencanakan kunjungan', pasca: 'Hanya yang sudah dikunjungi, untuk melihat hasil dan tindak lanjutnya' }[b.dataset.t]; },
+  panel: function (b) { return b.dataset.t === 'daftar' ? 'Daftar perusahaan, diurutkan dari yang terdekat ke toko' : 'Angka dan kesimpulan dari perusahaan yang sedang tampil'; },
+  pilihKat: function (b) { return S.kat === b.dataset.k ? 'Klik untuk menampilkan semua jenis lagi' : 'Tampilkan hanya ' + b.dataset.k; },
+  pilihZona: function (b) { return String(S.zona) === b.dataset.z ? 'Klik untuk menampilkan semua zona lagi' : 'Tampilkan hanya zona ' + zonaNama(+b.dataset.z) + ' dari toko'; },
+  saring: tipKondisi, saringPT: tipKondisi, kePeta: function (b) { return KONDISI[b.dataset.k] || b.dataset.k === 'lama' ? tipKondisi(b).replace(/Klik.*$/, 'Klik untuk melihatnya di peta.') : 'Buka halaman Peta'; },
+  saringLama: function () { return TIP_LAMA + '\nKlik untuk menyaring.'; },
+  bersih: 'Tampilkan semua perusahaan lagi', lagi: 'Tampilkan perusahaan berikutnya', lagiPeta: 'Tampilkan perusahaan berikutnya',
+  unduh: 'Unduh perusahaan yang sedang tampil sebagai file Excel (CSV)',
+  rapikan: 'Cari otomatis titik yang lebih tepat untuk lokasi yang masih perkiraan', geserToko: 'Pindahkan titik toko yang menjadi pusat radius', aturPin: 'Tentukan sendiri titik perusahaan ini di peta',
+  lihatPeta: 'Tunjukkan perusahaan ini di peta', fokus: 'Tunjukkan perusahaan ini di peta', detail: 'Lihat detail, riwayat, dan kontak perusahaan',
+  kunjungan: function (b) { return b.dataset.id ? 'Ubah catatan kunjungan ini' : 'Catat hasil kunjungan beserta foto buktinya'; },
+  jual: function (b) { return b.dataset.id ? 'Ubah catatan penjualan ini' : 'Catat penjualan dengan nomor struknya'; },
+  formPT: function (b) { return b.dataset.k ? 'Ubah nama, nomor kontak, atau alamat' : 'Tambahkan perusahaan yang belum ada di daftar'; },
+  hapusK: 'Hapus catatan kunjungan ini', hapusJ: 'Hapus catatan penjualan ini', foto: 'Lihat foto bukti kunjungan',
+  lanjut: 'Catat hasil telepon atau WA, lalu jadwalkan lagi atau tandai selesai', semuaLanjut: 'Lihat seluruh daftar tindak lanjut',
+  pola: 'Tentukan seberapa sering perusahaan ini biasanya belanja',
+  buatJadwal: 'Buat usulan jadwal kunjungan dari daftar prioritas', simpanJadwal: 'Simpan usulan ini ke jadwal', gantiUsul: 'Ganti dengan perusahaan lain', buangUsul: 'Keluarkan dari usulan jadwal',
+  kasir: 'Bandingkan nilai penjualan di MACO dengan data kasir', taut: 'Hubungkan catatan lama ini ke perusahaan yang benar',
+  target: 'Isi target kunjungan dan penjualan tiap PIC', riwayatPIC: 'Lihat kunjungan PIC ini',
+  tahapCorong: function (b) { return +b.dataset.i < 3 ? 'Klik untuk melihat perusahaan yang ' + LANGKAH[b.dataset.i] : 'Klik untuk melihat perusahaan yang sudah belanja lagi'; },
+  cetak: 'Buka jendela cetak, lalu pilih "Simpan sebagai PDF"', unduhLaporan: 'Unduh rincian kunjungan dan penjualan bulan ini untuk Excel',
+  formAkun: function (b) { return b.dataset.u ? 'Ubah nama, email, peran, atau kata sandi akun ini' : 'Buat akun baru untuk tim'; },
+  contohEmail: 'Kirim satu email contoh ke akunmu untuk mengecek pengingat', cadangkan: 'Buat cadangan data sekarang juga', riwayat: 'Lihat siapa mengubah apa dan kapan'
+};
+/* Judul kolom dan angka ringkasan yang artinya tidak langsung jelas. */
+var TIP_KATA = {
+  'Standar': 'Latar peta biasa', 'Alternatif': 'Pakai ini kalau latar peta kosong atau tidak muncul', 'Lingkaran radius': 'Tampilkan atau sembunyikan lingkaran jarak dari toko',
+  'Hari berangkat': 'Jumlah hari PIC turun ke lapangan', 'Jadi belanja': 'Perusahaan yang belanja setelah dikunjungi PIC ini', 'Cocok kasir': 'Penjualan yang nilainya sama dengan data kasir',
+  'Rata-rata per kunjungan': 'Nilai penjualan dibagi jumlah kunjungan', 'Tercapai': 'Persentase hasil dibanding targetnya', 'Pola belanja': 'Jeda belanja yang biasa dari perusahaan ini',
+  'Sudah belanja': 'Perusahaan yang punya catatan penjualan', 'Sudah terjadwal': 'Perusahaan yang sudah masuk jadwal kunjungan', 'Tindak lanjut jatuh tempo': 'Tanggal tindak lanjutnya hari ini atau sudah lewat', 'Sales project': 'Total dari tab REKAP di spreadsheet'
+};
+var TIP_LAMA = 'Kunjungan terakhirnya sudah melewati batas hari di Pengaturan';
+function tipKondisi(b) { var k = b.dataset.k; return (k === 'lama' ? TIP_LAMA : KONDISI[k].t(D.atur)) + '\nKlik untuk menyaring.'; }
+var tipT = 0, tipEl = null, tipLama = false;
+function cariTip(t) {
+  if (!t || !t.closest) return null;
+  var e = t.closest('[data-tip],[title],[data-a],a[target=_blank],.leaflet-control-layers label,th,.fakta>div,.ringkas>div'), x = '';
+  if (!e) return null;
+  // Keterangan bawaan browser dipindah supaya tidak muncul dua kali.
+  if (e.getAttribute('title')) { if (!e.textContent.trim() && !e.getAttribute('aria-label')) e.setAttribute('aria-label', e.title); e.dataset.tip = e.title; e.removeAttribute('title'); }
+  if (e.classList.contains('leaflet-control-zoom-in')) x = 'Perbesar peta';
+  else if (e.classList.contains('leaflet-control-zoom-out')) x = 'Perkecil peta';
+  else if (e.dataset.a && TIP[e.dataset.a]) { x = TIP[e.dataset.a]; if (typeof x === 'function') x = x(e); }
+  else if (e.dataset.tip) x = e.dataset.tip;
+  else if (/google\.[^/]*\/maps\/dir/.test(e.href)) x = 'Buka petunjuk arah di Google Maps';
+  else if (/wa\.me/.test(e.href)) x = 'Buka percakapan WhatsApp';
+  else if (!e.dataset.a) x = TIP_KATA[(/^(TH|LABEL)$/.test(e.tagName) ? e : e.firstElementChild || e).textContent.trim()];
+  return x ? { e: e, x: x } : null;
+}
+function tutupTip() { clearTimeout(tipT); var t = $('#tip'); tipEl = null; if (t.hidePopover && t.matches(':popover-open')) t.hidePopover(); }
+function bukaTip(c) {
+  var t = $('#tip'); if (!t.showPopover || !c.e.isConnected) return;
+  tutupTip(); tipEl = c.e; t.textContent = c.x; t.style.left = t.style.top = '0'; t.showPopover();
+  var k = c.e.getBoundingClientRect(), w = t.offsetWidth, h = t.offsetHeight, samping = c.e.closest('#nav') && innerWidth > 820;
+  var x = samping ? k.right + 10 : k.left + k.width / 2 - w / 2, y = samping ? k.top + k.height / 2 - h / 2 : k.bottom + 8;
+  if (!samping && y + h > innerHeight - 8) y = k.top - h - 8;
+  t.style.left = Math.max(10, Math.min(x, innerWidth - w - 10)) + 'px'; t.style.top = Math.max(8, Math.min(y, innerHeight - h - 8)) + 'px';
+}
+document.addEventListener('pointerover', function (e) {
+  if (e.pointerType !== 'mouse') return;
+  var c = cariTip(e.target); if (c && c.e === tipEl) return;
+  tutupTip(); if (c) { tipEl = c.e; tipT = setTimeout(function () { bukaTip(c); }, 450); }
+});
+document.addEventListener('focusin', function (e) { if (e.target.matches('button:focus-visible,a:focus-visible') && !e.target.closest('dialog header')) { var c = cariTip(e.target); if (c) { tutupTip(); tipT = setTimeout(function () { bukaTip(c); }, 450); } } });
+document.addEventListener('focusout', tutupTip);
+document.addEventListener('pointerdown', function (e) {
+  tutupTip(); tipLama = false;
+  if (e.pointerType === 'mouse') return;
+  var c = cariTip(e.target); if (c && c.e.dataset.a) tipT = setTimeout(function () { tipLama = true; bukaTip(c); tipT = setTimeout(tutupTip, 4000); }, 550);
+});
+['pointerup', 'pointercancel'].forEach(function (n) { document.addEventListener(n, function () { if (!tipLama) clearTimeout(tipT); }); });
+document.addEventListener('pointermove', function (e) { if (e.pointerType !== 'mouse' && !tipLama && Math.abs(e.movementX) + Math.abs(e.movementY) > 8) clearTimeout(tipT); });
+document.addEventListener('contextmenu', function (e) { if (tipLama) e.preventDefault(); });
+// Tekan lama hanya membaca keterangan, tombolnya tidak ikut dijalankan.
+document.addEventListener('click', function (e) { if (tipLama) { tipLama = false; e.preventDefault(); e.stopPropagation(); } else tutupTip(); }, true);
+document.addEventListener('scroll', function () { if (!tipLama) tutupTip(); }, true);
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape') tutupTip(); });
+document.documentElement.addEventListener('pointerleave', tutupTip);
 
 /* ===== KERANGKA ===== */
 function dialog(j, isi) { var d = $('#dlg'); d.innerHTML = '<header><h2>' + j + '</h2><button class="tutup" data-a="tutup" aria-label="Tutup">×</button></header><div class="badan">' + isi + '</div>'; if (!d.open) d.showModal(); d.scrollTop = 0; }
